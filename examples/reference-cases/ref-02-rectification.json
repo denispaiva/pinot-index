@@ -1,0 +1,165 @@
+{
+  "id": "ref-02-rectification",
+  "rules": [
+    "R1",
+    "FR-002"
+  ],
+  "description": "Cambia de selección en la revisión y termina acertando: conserva base, acierto y mérito, pero el bonus es 0 (FR-002).",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con FR-002 aplicada a la captura. No se obtuvo ejecutando este paquete.",
+  "request": {
+    "scenario": {
+      "id": "ref-02-rectification",
+      "labels": [
+        {
+          "id": "label-a",
+          "wineId": "wine-norte"
+        },
+        {
+          "id": "label-b",
+          "wineId": "wine-sur"
+        }
+      ],
+      "rounds": [
+        {
+          "id": "round-1",
+          "correctLabelId": "label-a"
+        }
+      ],
+      "votes": [
+        {
+          "participantId": "p-ana",
+          "roundId": "round-1",
+          "finalLabelId": "label-a",
+          "rectified": true,
+          "versions": [
+            {
+              "id": "v1",
+              "number": 1,
+              "phase": "matching",
+              "labelId": "label-b",
+              "submittedAt": "2025-10-09T08:53:20.000Z"
+            },
+            {
+              "id": "v2",
+              "number": 2,
+              "phase": "rectification",
+              "labelId": "label-a",
+              "submittedAt": "2025-10-09T09:03:20.000Z"
+            }
+          ]
+        }
+      ],
+      "difficultyIndex": []
+    }
+  },
+  "engineInput": {
+    "eventId": "ref-02-rectification",
+    "labels": [
+      {
+        "id": "label-a",
+        "wineId": "wine-norte"
+      },
+      {
+        "id": "label-b",
+        "wineId": "wine-sur"
+      }
+    ],
+    "rounds": [
+      {
+        "id": "round-1",
+        "correctEventLabelId": "label-a"
+      }
+    ],
+    "players": [
+      {
+        "participantId": "p-ana",
+        "roundId": "round-1",
+        "finalEventLabelId": "label-a",
+        "rectified": true,
+        "versions": [
+          {
+            "versionId": "v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "label-b",
+            "submittedAtMillis": 1760000000000
+          },
+          {
+            "versionId": "v2",
+            "versionNumber": 2,
+            "sourcePhase": "rectification",
+            "eventLabelId": "label-a",
+            "submittedAtMillis": 1760000600000
+          }
+        ]
+      }
+    ],
+    "leagueContext": {
+      "leagueId": "simulation"
+    },
+    "platformState": {
+      "labelWeightIndex": []
+    }
+  },
+  "expected": {
+    "plays": {
+      "p-ana/round-1": {
+        "isCorrect": true,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": true,
+        "hitPoints": 100,
+        "speedBonus": 0,
+        "meritPosition": 1,
+        "difficultyMultiplier": 1,
+        "selectedEventLabelId": "label-a",
+        "selectedWineId": "wine-norte",
+        "correctEventLabelId": "label-a",
+        "correctWineId": "wine-norte",
+        "officialVersionId": "v2",
+        "officialSourcePhase": "rectification",
+        "officialSubmittedAtMillis": 1760000600000
+      }
+    },
+    "players": {
+      "p-ana": {
+        "correctCount": 1,
+        "totalBase": 100,
+        "totalBonus": 0,
+        "finalScore": 100,
+        "rounds": [
+          {
+            "roundId": "round-1",
+            "pickedEventLabelId": "label-a",
+            "correct": true,
+            "invalidated": false,
+            "rectified": true,
+            "base": 100,
+            "bonus": 0,
+            "meritPosition": 1
+          }
+        ]
+      }
+    },
+    "rounds": {
+      "round-1": {
+        "correctEventLabelId": "label-a",
+        "correctWineId": "wine-norte",
+        "difficultyMultiplier": 1,
+        "attemptCount": 1,
+        "hitCount": 1
+      }
+    },
+    "difficultyUpdates": {
+      "wine-norte": {
+        "attempts": 1,
+        "hits": 1,
+        "priorWeight": 30,
+        "priorHitRate": 0.5,
+        "bayesianHitRate": 0.5161,
+        "difficulty": 0.4839,
+        "difficultyMultiplier": 1.48
+      }
+    }
+  }
+}

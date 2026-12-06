@@ -1,0 +1,69 @@
+{
+  "engineVersion": "1.0.0",
+  "scenario": {
+    "id": "jornada-demo",
+    "labels": [
+      { "id": "l-1", "wineId": "wine-norte" },
+      { "id": "l-2", "wineId": "wine-sur" },
+      { "id": "l-3", "wineId": "wine-este" },
+      { "id": "l-4", "wineId": "wine-oeste" }
+    ],
+    "rounds": [
+      { "id": "r-1", "correctLabelId": "l-1" },
+      { "id": "r-2", "correctLabelId": "l-2" },
+      { "id": "r-3", "correctLabelId": "l-3" }
+    ],
+    "votes": [
+      {
+        "participantId": "ana", "roundId": "r-1", "finalLabelId": "l-1", "rectified": false,
+        "versions": [{ "id": "ana-r1-v1", "number": 1, "phase": "matching", "labelId": "l-1", "submittedAt": "2026-03-14T20:00:10.000Z" }]
+      },
+      {
+        "participantId": "beto", "roundId": "r-1", "finalLabelId": "l-1", "rectified": false,
+        "versions": [{ "id": "beto-r1-v1", "number": 1, "phase": "matching", "labelId": "l-1", "submittedAt": "2026-03-14T17:00:10.000-03:00" }]
+      },
+      {
+        "participantId": "caro", "roundId": "r-1", "finalLabelId": "l-1", "rectified": true,
+        "versions": [
+          { "id": "caro-r1-v1", "number": 1, "phase": "matching", "labelId": "l-2", "submittedAt": "2026-03-14T20:00:05.000Z" },
+          { "id": "caro-r1-v2", "number": 2, "phase": "rectification", "labelId": "l-1", "submittedAt": "2026-03-14T20:03:00.000Z" }
+        ]
+      },
+      {
+        "participantId": "dani", "roundId": "r-1", "finalLabelId": "l-3", "rectified": false,
+        "versions": [{ "id": "dani-r1-v1", "number": 1, "phase": "matching", "labelId": "l-3", "submittedAt": "2026-03-14T20:00:20.000Z" }]
+      },
+      {
+        "participantId": "ana", "roundId": "r-2", "finalLabelId": "l-2", "rectified": false,
+        "versions": [{ "id": "ana-r2-v1", "number": 1, "phase": "matching", "labelId": "l-2", "submittedAt": "2026-03-14T20:10:00.000Z" }]
+      },
+      {
+        "participantId": "beto", "roundId": "r-2", "finalLabelId": "l-2", "rectified": false,
+        "versions": [{ "id": "beto-r2-v1", "number": 1, "phase": "matching", "labelId": "l-2", "submittedAt": "2026-03-14T20:10:30.000Z" }]
+      },
+      {
+        "participantId": "caro", "roundId": "r-2", "finalLabelId": "l-4", "rectified": false,
+        "versions": [{ "id": "caro-r2-v1", "number": 1, "phase": "matching", "labelId": "l-4", "submittedAt": "2026-03-14T20:10:15.000Z" }]
+      },
+      {
+        "participantId": "dani", "roundId": "r-2", "finalLabelId": "l-3", "rectified": false,
+        "versions": [{ "id": "dani-r2-v1", "number": 1, "phase": "matching", "labelId": "l-3", "submittedAt": "2026-03-14T20:10:40.000Z" }]
+      },
+      {
+        "participantId": "ana", "roundId": "r-3", "finalLabelId": "l-4", "rectified": false,
+        "versions": [{ "id": "ana-r3-v1", "number": 1, "phase": "matching", "labelId": "l-4", "submittedAt": "2026-03-14T20:20:00.000Z" }]
+      },
+      {
+        "participantId": "beto", "roundId": "r-3", "finalLabelId": "l-3", "rectified": false,
+        "versions": [{ "id": "beto-r3-v1", "number": 1, "phase": "matching", "labelId": "l-3", "submittedAt": "2026-03-14T20:20:05.000Z" }]
+      },
+      {
+        "participantId": "caro", "roundId": "r-3", "finalLabelId": "l-3", "rectified": false,
+        "versions": [{ "id": "caro-r3-v1", "number": 1, "phase": "matching", "labelId": "l-3", "submittedAt": "2026-03-14T20:19:59.000Z" }]
+      }
+    ],
+    "difficultyIndex": [
+      { "wineId": "wine-sur", "attempts": 20, "hits": 4, "priorHitRate": 0.25, "difficultyMultiplier": 1.5 }
+    ]
+  }
+}

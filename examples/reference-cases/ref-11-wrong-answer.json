@@ -1,0 +1,151 @@
+{
+  "id": "ref-11-wrong-answer",
+  "rules": [
+    "R3",
+    "R9"
+  ],
+  "description": "Respuesta incorrecta: 0 puntos, pero suma un intento al vino correcto.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "request": {
+    "scenario": {
+      "id": "ref-11-wrong-answer",
+      "labels": [
+        {
+          "id": "label-a",
+          "wineId": "wine-norte"
+        },
+        {
+          "id": "label-b",
+          "wineId": "wine-sur"
+        }
+      ],
+      "rounds": [
+        {
+          "id": "round-1",
+          "correctLabelId": "label-a"
+        }
+      ],
+      "votes": [
+        {
+          "participantId": "p-ana",
+          "roundId": "round-1",
+          "finalLabelId": "label-b",
+          "rectified": false,
+          "versions": [
+            {
+              "id": "v1",
+              "number": 1,
+              "phase": "matching",
+              "labelId": "label-b",
+              "submittedAt": "2025-10-09T08:53:20.000Z"
+            }
+          ]
+        }
+      ],
+      "difficultyIndex": []
+    }
+  },
+  "engineInput": {
+    "eventId": "ref-11-wrong-answer",
+    "labels": [
+      {
+        "id": "label-a",
+        "wineId": "wine-norte"
+      },
+      {
+        "id": "label-b",
+        "wineId": "wine-sur"
+      }
+    ],
+    "rounds": [
+      {
+        "id": "round-1",
+        "correctEventLabelId": "label-a"
+      }
+    ],
+    "players": [
+      {
+        "participantId": "p-ana",
+        "roundId": "round-1",
+        "finalEventLabelId": "label-b",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "label-b",
+            "submittedAtMillis": 1760000000000
+          }
+        ]
+      }
+    ],
+    "leagueContext": {
+      "leagueId": "simulation"
+    },
+    "platformState": {
+      "labelWeightIndex": []
+    }
+  },
+  "expected": {
+    "plays": {
+      "p-ana/round-1": {
+        "isCorrect": false,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": false,
+        "hitPoints": 0,
+        "speedBonus": 0,
+        "meritPosition": null,
+        "difficultyMultiplier": 1,
+        "selectedEventLabelId": "label-b",
+        "selectedWineId": "wine-sur",
+        "correctEventLabelId": "label-a",
+        "correctWineId": "wine-norte",
+        "officialVersionId": "v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1760000000000
+      }
+    },
+    "players": {
+      "p-ana": {
+        "correctCount": 0,
+        "totalBase": 0,
+        "totalBonus": 0,
+        "finalScore": 0,
+        "rounds": [
+          {
+            "roundId": "round-1",
+            "pickedEventLabelId": "label-b",
+            "correct": false,
+            "invalidated": false,
+            "rectified": false,
+            "base": 0,
+            "bonus": 0,
+            "meritPosition": 0
+          }
+        ]
+      }
+    },
+    "rounds": {
+      "round-1": {
+        "correctEventLabelId": "label-a",
+        "correctWineId": "wine-norte",
+        "difficultyMultiplier": 1,
+        "attemptCount": 1,
+        "hitCount": 0
+      }
+    },
+    "difficultyUpdates": {
+      "wine-norte": {
+        "attempts": 1,
+        "hits": 0,
+        "priorWeight": 30,
+        "priorHitRate": 0.5,
+        "bayesianHitRate": 0.4839,
+        "difficulty": 0.5161,
+        "difficultyMultiplier": 1.52
+      }
+    }
+  }
+}

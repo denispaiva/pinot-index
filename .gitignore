@@ -1,0 +1,7 @@
+node_modules/
+lib/
+# Lo genera scripts/gen-engine-version.mjs en cada build desde package.json.
+src/engineVersion.ts
+*.tgz
+*.log
+.DS_Store

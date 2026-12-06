@@ -1,0 +1,27 @@
+{
+  "name": "pinot-index",
+  "version": "1.0.0",
+  "description": "Motor de puntajes para catas a ciegas con dinámica de juego: función pura, sin I/O. Incluye una API HTTP de simulación.",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "commonjs",
+  "main": "lib/main.js",
+  "types": "lib/main.d.ts",
+  "files": [
+    "lib/"
+  ],
+  "engines": {
+    "node": "24"
+  },
+  "packageManager": "npm@11.19.0",
+  "scripts": {
+    "build": "node scripts/gen-engine-version.mjs && tsc -p tsconfig.json",
+    "prepack": "npm run build",
+    "pretest": "npm run build",
+    "test": "node --test test/*.test.mjs",
+    "start": "node api/server.mjs"
+  },
+  "devDependencies": {
+    "typescript": "~5.9.3"
+  }
+}

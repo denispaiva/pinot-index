@@ -1,0 +1,239 @@
+{
+  "id": "ref-06-two-labels-one-wine",
+  "rules": [
+    "R2"
+  ],
+  "description": "Dos etiquetas distintas del mismo vino en dos rondas: la invalidación es por vino, no por etiqueta.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "request": {
+    "scenario": {
+      "id": "ref-06-two-labels-one-wine",
+      "labels": [
+        {
+          "id": "label-a",
+          "wineId": "wine-norte"
+        },
+        {
+          "id": "label-a2",
+          "wineId": "wine-norte"
+        },
+        {
+          "id": "label-b",
+          "wineId": "wine-sur"
+        }
+      ],
+      "rounds": [
+        {
+          "id": "round-1",
+          "correctLabelId": "label-a"
+        },
+        {
+          "id": "round-2",
+          "correctLabelId": "label-b"
+        }
+      ],
+      "votes": [
+        {
+          "participantId": "p-ana",
+          "roundId": "round-1",
+          "finalLabelId": "label-a",
+          "rectified": false,
+          "versions": [
+            {
+              "id": "v1",
+              "number": 1,
+              "phase": "matching",
+              "labelId": "label-a",
+              "submittedAt": "2025-10-09T08:53:20.000Z"
+            }
+          ]
+        },
+        {
+          "participantId": "p-ana",
+          "roundId": "round-2",
+          "finalLabelId": "label-a2",
+          "rectified": false,
+          "versions": [
+            {
+              "id": "v1",
+              "number": 1,
+              "phase": "matching",
+              "labelId": "label-a2",
+              "submittedAt": "2025-10-09T08:53:21.000Z"
+            }
+          ]
+        }
+      ],
+      "difficultyIndex": []
+    }
+  },
+  "engineInput": {
+    "eventId": "ref-06-two-labels-one-wine",
+    "labels": [
+      {
+        "id": "label-a",
+        "wineId": "wine-norte"
+      },
+      {
+        "id": "label-a2",
+        "wineId": "wine-norte"
+      },
+      {
+        "id": "label-b",
+        "wineId": "wine-sur"
+      }
+    ],
+    "rounds": [
+      {
+        "id": "round-1",
+        "correctEventLabelId": "label-a"
+      },
+      {
+        "id": "round-2",
+        "correctEventLabelId": "label-b"
+      }
+    ],
+    "players": [
+      {
+        "participantId": "p-ana",
+        "roundId": "round-1",
+        "finalEventLabelId": "label-a",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "label-a",
+            "submittedAtMillis": 1760000000000
+          }
+        ]
+      },
+      {
+        "participantId": "p-ana",
+        "roundId": "round-2",
+        "finalEventLabelId": "label-a2",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "label-a2",
+            "submittedAtMillis": 1760000001000
+          }
+        ]
+      }
+    ],
+    "leagueContext": {
+      "leagueId": "simulation"
+    },
+    "platformState": {
+      "labelWeightIndex": []
+    }
+  },
+  "expected": {
+    "plays": {
+      "p-ana/round-1": {
+        "isCorrect": false,
+        "invalidated": true,
+        "invalidatedReason": "duplicate_wine_selection",
+        "rectified": false,
+        "hitPoints": 0,
+        "speedBonus": 0,
+        "meritPosition": null,
+        "difficultyMultiplier": 1,
+        "selectedEventLabelId": "label-a",
+        "selectedWineId": "wine-norte",
+        "correctEventLabelId": "label-a",
+        "correctWineId": "wine-norte",
+        "officialVersionId": "v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1760000000000
+      },
+      "p-ana/round-2": {
+        "isCorrect": false,
+        "invalidated": true,
+        "invalidatedReason": "duplicate_wine_selection",
+        "rectified": false,
+        "hitPoints": 0,
+        "speedBonus": 0,
+        "meritPosition": null,
+        "difficultyMultiplier": 1,
+        "selectedEventLabelId": "label-a2",
+        "selectedWineId": "wine-norte",
+        "correctEventLabelId": "label-b",
+        "correctWineId": "wine-sur",
+        "officialVersionId": "v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1760000001000
+      }
+    },
+    "players": {
+      "p-ana": {
+        "correctCount": 0,
+        "totalBase": 0,
+        "totalBonus": 0,
+        "finalScore": 0,
+        "rounds": [
+          {
+            "roundId": "round-1",
+            "pickedEventLabelId": "label-a",
+            "correct": false,
+            "invalidated": true,
+            "rectified": false,
+            "base": 0,
+            "bonus": 0,
+            "meritPosition": 0
+          },
+          {
+            "roundId": "round-2",
+            "pickedEventLabelId": "label-a2",
+            "correct": false,
+            "invalidated": true,
+            "rectified": false,
+            "base": 0,
+            "bonus": 0,
+            "meritPosition": 0
+          }
+        ]
+      }
+    },
+    "rounds": {
+      "round-1": {
+        "correctEventLabelId": "label-a",
+        "correctWineId": "wine-norte",
+        "difficultyMultiplier": 1,
+        "attemptCount": 0,
+        "hitCount": 0
+      },
+      "round-2": {
+        "correctEventLabelId": "label-b",
+        "correctWineId": "wine-sur",
+        "difficultyMultiplier": 1,
+        "attemptCount": 0,
+        "hitCount": 0
+      }
+    },
+    "difficultyUpdates": {
+      "wine-norte": {
+        "attempts": 0,
+        "hits": 0,
+        "priorWeight": 30,
+        "priorHitRate": 0.3333333333333333,
+        "bayesianHitRate": 0.3333,
+        "difficulty": 0.6667,
+        "difficultyMultiplier": 1.67
+      },
+      "wine-sur": {
+        "attempts": 0,
+        "hits": 0,
+        "priorWeight": 30,
+        "priorHitRate": 0.3333333333333333,
+        "bayesianHitRate": 0.3333,
+        "difficulty": 0.6667,
+        "difficultyMultiplier": 1.67
+      }
+    }
+  }
+}

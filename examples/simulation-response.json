@@ -1,0 +1,711 @@
+{
+  "contractVersion": "1.0.0",
+  "engine": {
+    "name": "pinot-index",
+    "version": "1.0.0"
+  },
+  "scenarioId": "jornada-demo",
+  "classification": [
+    {
+      "position": 1,
+      "participantId": "beto",
+      "finalScore": 550,
+      "correctCount": 3,
+      "totalBase": 350,
+      "totalBonus": 200
+    },
+    {
+      "position": 2,
+      "participantId": "ana",
+      "finalScore": 450,
+      "correctCount": 2,
+      "totalBase": 250,
+      "totalBonus": 200
+    },
+    {
+      "position": 3,
+      "participantId": "caro",
+      "finalScore": 300,
+      "correctCount": 2,
+      "totalBase": 200,
+      "totalBonus": 100
+    },
+    {
+      "position": 4,
+      "participantId": "dani",
+      "finalScore": 0,
+      "correctCount": 0,
+      "totalBase": 0,
+      "totalBonus": 0
+    }
+  ],
+  "result": {
+    "roundScores": [
+      {
+        "participantId": "ana",
+        "roundId": "r-1",
+        "selectedEventLabelId": "l-1",
+        "selectedWineId": "wine-norte",
+        "correctEventLabelId": "l-1",
+        "correctWineId": "wine-norte",
+        "isCorrect": true,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": false,
+        "hitPoints": 100,
+        "speedBonus": 100,
+        "meritPosition": 1,
+        "difficultyMultiplier": 1,
+        "officialVersionId": "ana-r1-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773518410000
+      },
+      {
+        "participantId": "beto",
+        "roundId": "r-1",
+        "selectedEventLabelId": "l-1",
+        "selectedWineId": "wine-norte",
+        "correctEventLabelId": "l-1",
+        "correctWineId": "wine-norte",
+        "isCorrect": true,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": false,
+        "hitPoints": 100,
+        "speedBonus": 100,
+        "meritPosition": 1,
+        "difficultyMultiplier": 1,
+        "officialVersionId": "beto-r1-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773518410000
+      },
+      {
+        "participantId": "caro",
+        "roundId": "r-1",
+        "selectedEventLabelId": "l-1",
+        "selectedWineId": "wine-norte",
+        "correctEventLabelId": "l-1",
+        "correctWineId": "wine-norte",
+        "isCorrect": true,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": true,
+        "hitPoints": 100,
+        "speedBonus": 0,
+        "meritPosition": 3,
+        "difficultyMultiplier": 1,
+        "officialVersionId": "caro-r1-v2",
+        "officialSourcePhase": "rectification",
+        "officialSubmittedAtMillis": 1773518580000
+      },
+      {
+        "participantId": "dani",
+        "roundId": "r-1",
+        "selectedEventLabelId": "l-3",
+        "selectedWineId": "wine-este",
+        "correctEventLabelId": "l-1",
+        "correctWineId": "wine-norte",
+        "isCorrect": false,
+        "invalidated": true,
+        "invalidatedReason": "duplicate_wine_selection",
+        "rectified": false,
+        "hitPoints": 0,
+        "speedBonus": 0,
+        "meritPosition": null,
+        "difficultyMultiplier": 1,
+        "officialVersionId": "dani-r1-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773518420000
+      },
+      {
+        "participantId": "ana",
+        "roundId": "r-2",
+        "selectedEventLabelId": "l-2",
+        "selectedWineId": "wine-sur",
+        "correctEventLabelId": "l-2",
+        "correctWineId": "wine-sur",
+        "isCorrect": true,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": false,
+        "hitPoints": 150,
+        "speedBonus": 100,
+        "meritPosition": 1,
+        "difficultyMultiplier": 1.5,
+        "officialVersionId": "ana-r2-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773519000000
+      },
+      {
+        "participantId": "beto",
+        "roundId": "r-2",
+        "selectedEventLabelId": "l-2",
+        "selectedWineId": "wine-sur",
+        "correctEventLabelId": "l-2",
+        "correctWineId": "wine-sur",
+        "isCorrect": true,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": false,
+        "hitPoints": 150,
+        "speedBonus": 50,
+        "meritPosition": 2,
+        "difficultyMultiplier": 1.5,
+        "officialVersionId": "beto-r2-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773519030000
+      },
+      {
+        "participantId": "caro",
+        "roundId": "r-2",
+        "selectedEventLabelId": "l-4",
+        "selectedWineId": "wine-oeste",
+        "correctEventLabelId": "l-2",
+        "correctWineId": "wine-sur",
+        "isCorrect": false,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": false,
+        "hitPoints": 0,
+        "speedBonus": 0,
+        "meritPosition": null,
+        "difficultyMultiplier": 1.5,
+        "officialVersionId": "caro-r2-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773519015000
+      },
+      {
+        "participantId": "dani",
+        "roundId": "r-2",
+        "selectedEventLabelId": "l-3",
+        "selectedWineId": "wine-este",
+        "correctEventLabelId": "l-2",
+        "correctWineId": "wine-sur",
+        "isCorrect": false,
+        "invalidated": true,
+        "invalidatedReason": "duplicate_wine_selection",
+        "rectified": false,
+        "hitPoints": 0,
+        "speedBonus": 0,
+        "meritPosition": null,
+        "difficultyMultiplier": 1.5,
+        "officialVersionId": "dani-r2-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773519040000
+      },
+      {
+        "participantId": "ana",
+        "roundId": "r-3",
+        "selectedEventLabelId": "l-4",
+        "selectedWineId": "wine-oeste",
+        "correctEventLabelId": "l-3",
+        "correctWineId": "wine-este",
+        "isCorrect": false,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": false,
+        "hitPoints": 0,
+        "speedBonus": 0,
+        "meritPosition": null,
+        "difficultyMultiplier": 1,
+        "officialVersionId": "ana-r3-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773519600000
+      },
+      {
+        "participantId": "beto",
+        "roundId": "r-3",
+        "selectedEventLabelId": "l-3",
+        "selectedWineId": "wine-este",
+        "correctEventLabelId": "l-3",
+        "correctWineId": "wine-este",
+        "isCorrect": true,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": false,
+        "hitPoints": 100,
+        "speedBonus": 50,
+        "meritPosition": 2,
+        "difficultyMultiplier": 1,
+        "officialVersionId": "beto-r3-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773519605000
+      },
+      {
+        "participantId": "caro",
+        "roundId": "r-3",
+        "selectedEventLabelId": "l-3",
+        "selectedWineId": "wine-este",
+        "correctEventLabelId": "l-3",
+        "correctWineId": "wine-este",
+        "isCorrect": true,
+        "invalidated": false,
+        "invalidatedReason": null,
+        "rectified": false,
+        "hitPoints": 100,
+        "speedBonus": 100,
+        "meritPosition": 1,
+        "difficultyMultiplier": 1,
+        "officialVersionId": "caro-r3-v1",
+        "officialSourcePhase": "matching",
+        "officialSubmittedAtMillis": 1773519599000
+      }
+    ],
+    "playerScores": [
+      {
+        "participantId": "ana",
+        "correctCount": 2,
+        "totalBase": 250,
+        "totalBonus": 200,
+        "finalScore": 450,
+        "rounds": [
+          {
+            "roundId": "r-1",
+            "pickedEventLabelId": "l-1",
+            "correct": true,
+            "invalidated": false,
+            "rectified": false,
+            "base": 100,
+            "bonus": 100,
+            "meritPosition": 1
+          },
+          {
+            "roundId": "r-2",
+            "pickedEventLabelId": "l-2",
+            "correct": true,
+            "invalidated": false,
+            "rectified": false,
+            "base": 150,
+            "bonus": 100,
+            "meritPosition": 1
+          },
+          {
+            "roundId": "r-3",
+            "pickedEventLabelId": "l-4",
+            "correct": false,
+            "invalidated": false,
+            "rectified": false,
+            "base": 0,
+            "bonus": 0,
+            "meritPosition": 0
+          }
+        ]
+      },
+      {
+        "participantId": "beto",
+        "correctCount": 3,
+        "totalBase": 350,
+        "totalBonus": 200,
+        "finalScore": 550,
+        "rounds": [
+          {
+            "roundId": "r-1",
+            "pickedEventLabelId": "l-1",
+            "correct": true,
+            "invalidated": false,
+            "rectified": false,
+            "base": 100,
+            "bonus": 100,
+            "meritPosition": 1
+          },
+          {
+            "roundId": "r-2",
+            "pickedEventLabelId": "l-2",
+            "correct": true,
+            "invalidated": false,
+            "rectified": false,
+            "base": 150,
+            "bonus": 50,
+            "meritPosition": 2
+          },
+          {
+            "roundId": "r-3",
+            "pickedEventLabelId": "l-3",
+            "correct": true,
+            "invalidated": false,
+            "rectified": false,
+            "base": 100,
+            "bonus": 50,
+            "meritPosition": 2
+          }
+        ]
+      },
+      {
+        "participantId": "caro",
+        "correctCount": 2,
+        "totalBase": 200,
+        "totalBonus": 100,
+        "finalScore": 300,
+        "rounds": [
+          {
+            "roundId": "r-1",
+            "pickedEventLabelId": "l-1",
+            "correct": true,
+            "invalidated": false,
+            "rectified": true,
+            "base": 100,
+            "bonus": 0,
+            "meritPosition": 3
+          },
+          {
+            "roundId": "r-2",
+            "pickedEventLabelId": "l-4",
+            "correct": false,
+            "invalidated": false,
+            "rectified": false,
+            "base": 0,
+            "bonus": 0,
+            "meritPosition": 0
+          },
+          {
+            "roundId": "r-3",
+            "pickedEventLabelId": "l-3",
+            "correct": true,
+            "invalidated": false,
+            "rectified": false,
+            "base": 100,
+            "bonus": 100,
+            "meritPosition": 1
+          }
+        ]
+      },
+      {
+        "participantId": "dani",
+        "correctCount": 0,
+        "totalBase": 0,
+        "totalBonus": 0,
+        "finalScore": 0,
+        "rounds": [
+          {
+            "roundId": "r-1",
+            "pickedEventLabelId": "l-3",
+            "correct": false,
+            "invalidated": true,
+            "rectified": false,
+            "base": 0,
+            "bonus": 0,
+            "meritPosition": 0
+          },
+          {
+            "roundId": "r-2",
+            "pickedEventLabelId": "l-3",
+            "correct": false,
+            "invalidated": true,
+            "rectified": false,
+            "base": 0,
+            "bonus": 0,
+            "meritPosition": 0
+          }
+        ]
+      }
+    ],
+    "roundOutcomes": [
+      {
+        "roundId": "r-1",
+        "correctEventLabelId": "l-1",
+        "correctWineId": "wine-norte",
+        "difficultyMultiplier": 1,
+        "attemptCount": 3,
+        "hitCount": 3
+      },
+      {
+        "roundId": "r-2",
+        "correctEventLabelId": "l-2",
+        "correctWineId": "wine-sur",
+        "difficultyMultiplier": 1.5,
+        "attemptCount": 3,
+        "hitCount": 2
+      },
+      {
+        "roundId": "r-3",
+        "correctEventLabelId": "l-3",
+        "correctWineId": "wine-este",
+        "difficultyMultiplier": 1,
+        "attemptCount": 3,
+        "hitCount": 2
+      }
+    ],
+    "multiplierDeltas": [
+      {
+        "wineId": "wine-norte",
+        "attempts": 3,
+        "hits": 3,
+        "priorWeight": 30,
+        "priorHitRate": 0.25,
+        "bayesianHitRate": 0.3182,
+        "difficulty": 0.6818,
+        "difficultyMultiplier": 1.68
+      },
+      {
+        "wineId": "wine-sur",
+        "attempts": 23,
+        "hits": 6,
+        "priorWeight": 30,
+        "priorHitRate": 0.25,
+        "bayesianHitRate": 0.2547,
+        "difficulty": 0.7453,
+        "difficultyMultiplier": 1.75
+      },
+      {
+        "wineId": "wine-este",
+        "attempts": 3,
+        "hits": 2,
+        "priorWeight": 30,
+        "priorHitRate": 0.25,
+        "bayesianHitRate": 0.2879,
+        "difficulty": 0.7121,
+        "difficultyMultiplier": 1.71
+      }
+    ],
+    "accumulatorDeltas": [
+      {
+        "participantId": "ana",
+        "totalScore": 450,
+        "correctCount": 2,
+        "events": 1
+      },
+      {
+        "participantId": "beto",
+        "totalScore": 550,
+        "correctCount": 3,
+        "events": 1
+      },
+      {
+        "participantId": "caro",
+        "totalScore": 300,
+        "correctCount": 2,
+        "events": 1
+      },
+      {
+        "participantId": "dani",
+        "totalScore": 0,
+        "correctCount": 0,
+        "events": 1
+      }
+    ]
+  },
+  "engineInput": {
+    "eventId": "jornada-demo",
+    "labels": [
+      {
+        "id": "l-1",
+        "wineId": "wine-norte"
+      },
+      {
+        "id": "l-2",
+        "wineId": "wine-sur"
+      },
+      {
+        "id": "l-3",
+        "wineId": "wine-este"
+      },
+      {
+        "id": "l-4",
+        "wineId": "wine-oeste"
+      }
+    ],
+    "rounds": [
+      {
+        "id": "r-1",
+        "correctEventLabelId": "l-1"
+      },
+      {
+        "id": "r-2",
+        "correctEventLabelId": "l-2"
+      },
+      {
+        "id": "r-3",
+        "correctEventLabelId": "l-3"
+      }
+    ],
+    "players": [
+      {
+        "participantId": "ana",
+        "roundId": "r-1",
+        "finalEventLabelId": "l-1",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "ana-r1-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-1",
+            "submittedAtMillis": 1773518410000
+          }
+        ]
+      },
+      {
+        "participantId": "beto",
+        "roundId": "r-1",
+        "finalEventLabelId": "l-1",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "beto-r1-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-1",
+            "submittedAtMillis": 1773518410000
+          }
+        ]
+      },
+      {
+        "participantId": "caro",
+        "roundId": "r-1",
+        "finalEventLabelId": "l-1",
+        "rectified": true,
+        "versions": [
+          {
+            "versionId": "caro-r1-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-2",
+            "submittedAtMillis": 1773518405000
+          },
+          {
+            "versionId": "caro-r1-v2",
+            "versionNumber": 2,
+            "sourcePhase": "rectification",
+            "eventLabelId": "l-1",
+            "submittedAtMillis": 1773518580000
+          }
+        ]
+      },
+      {
+        "participantId": "dani",
+        "roundId": "r-1",
+        "finalEventLabelId": "l-3",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "dani-r1-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-3",
+            "submittedAtMillis": 1773518420000
+          }
+        ]
+      },
+      {
+        "participantId": "ana",
+        "roundId": "r-2",
+        "finalEventLabelId": "l-2",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "ana-r2-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-2",
+            "submittedAtMillis": 1773519000000
+          }
+        ]
+      },
+      {
+        "participantId": "beto",
+        "roundId": "r-2",
+        "finalEventLabelId": "l-2",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "beto-r2-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-2",
+            "submittedAtMillis": 1773519030000
+          }
+        ]
+      },
+      {
+        "participantId": "caro",
+        "roundId": "r-2",
+        "finalEventLabelId": "l-4",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "caro-r2-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-4",
+            "submittedAtMillis": 1773519015000
+          }
+        ]
+      },
+      {
+        "participantId": "dani",
+        "roundId": "r-2",
+        "finalEventLabelId": "l-3",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "dani-r2-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-3",
+            "submittedAtMillis": 1773519040000
+          }
+        ]
+      },
+      {
+        "participantId": "ana",
+        "roundId": "r-3",
+        "finalEventLabelId": "l-4",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "ana-r3-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-4",
+            "submittedAtMillis": 1773519600000
+          }
+        ]
+      },
+      {
+        "participantId": "beto",
+        "roundId": "r-3",
+        "finalEventLabelId": "l-3",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "beto-r3-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-3",
+            "submittedAtMillis": 1773519605000
+          }
+        ]
+      },
+      {
+        "participantId": "caro",
+        "roundId": "r-3",
+        "finalEventLabelId": "l-3",
+        "rectified": false,
+        "versions": [
+          {
+            "versionId": "caro-r3-v1",
+            "versionNumber": 1,
+            "sourcePhase": "matching",
+            "eventLabelId": "l-3",
+            "submittedAtMillis": 1773519599000
+          }
+        ]
+      }
+    ],
+    "leagueContext": {
+      "leagueId": "simulation"
+    },
+    "platformState": {
+      "labelWeightIndex": [
+        {
+          "wineId": "wine-sur",
+          "attempts": 20,
+          "hits": 4,
+          "priorHitRate": 0.25,
+          "difficultyMultiplier": 1.5
+        }
+      ]
+    }
+  },
+  "warnings": []
+}

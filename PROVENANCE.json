@@ -1,0 +1,166 @@
+{
+  "edition": "public",
+  "engine": {
+    "name": "pinot-index",
+    "version": "1.0.0"
+  },
+  "httpContractVersion": "1.0.0",
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "e3048d029b9f6cff15afe883d533eca64fb0e949ac0e7e8c2d8ce9dccdd411df"
+    },
+    {
+      "path": ".nvmrc",
+      "sha256": "68ca3fba3b7e864770cb61aeb306d4bd4354b68ab4dd38450860c5d823e42a53"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "c95bae1d1ce0235ecccd3560b772ec1efb97f348a79f0fbe0a634f0c2ccefe2c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "425b089673abd8c1b410545f7ee8fe31b0fda8722b322ce0bdc3e121b5e6cb60"
+    },
+    {
+      "path": "api/server.mjs",
+      "sha256": "7c42fd2b857240dba80ba263d137af9c4572ce5ef813b89af14c2d9ffaafb08d"
+    },
+    {
+      "path": "api/simulation.mjs",
+      "sha256": "d174ad7158d4c90c4cf825ba3b75e4cdd5db7889bebd3e682ace121499cf13f5"
+    },
+    {
+      "path": "docs/api.md",
+      "sha256": "fd7ce8851855612fc03a03a49f9c6104dd18afb952ab2831056b03f87b6fda7a"
+    },
+    {
+      "path": "docs/rules.md",
+      "sha256": "a32497717c32e352aedd498bf770b59d8528f68dac1a6ccd1900e27e18a0c064"
+    },
+    {
+      "path": "docs/versioning.md",
+      "sha256": "2d815a0e568a7435cd37d88ccbfd5f880c01fafb5a2657f59da17106fd3a38f5"
+    },
+    {
+      "path": "examples/reference-cases/ref-01-happy-path.json",
+      "sha256": "019654b106f73e02e8d5c677e93d755a0c8905bc9aee54203ec981105e636001"
+    },
+    {
+      "path": "examples/reference-cases/ref-02-rectification.json",
+      "sha256": "58abd9d8626a7c1fe4c27fba7b9803c53aac5e70296abc3fa63dedb3ee785abd"
+    },
+    {
+      "path": "examples/reference-cases/ref-03-no-rectification.json",
+      "sha256": "b8c108ec5208d0bce9481c9f784d53a941930f7978f07d579c2f56af759bcd02"
+    },
+    {
+      "path": "examples/reference-cases/ref-04-merit-tie.json",
+      "sha256": "2169cab29a334a924af7a77a1c624f6259d04444782246c21c779f861f03ae1d"
+    },
+    {
+      "path": "examples/reference-cases/ref-05-duplicate-wine.json",
+      "sha256": "4726f6e11184fe408e8c341e122285c03c63742f6e74378fa6d98d250753a200"
+    },
+    {
+      "path": "examples/reference-cases/ref-06-two-labels-one-wine.json",
+      "sha256": "11f7766a6f1eb2589c25d852189185a2d4d75049f1f67c688e00fa010e0eae5f"
+    },
+    {
+      "path": "examples/reference-cases/ref-07-difficulty-history.json",
+      "sha256": "316440045d878ab99ec8ea6a3f0eef7ea75d5b1c8b2132a10f87fa7f4c7d7bad"
+    },
+    {
+      "path": "examples/reference-cases/ref-08-difficulty-cold-start.json",
+      "sha256": "894975ef399472e1e8a83352cdcd808e5daf8df6aa923db1cbfb031326c403f6"
+    },
+    {
+      "path": "examples/reference-cases/ref-09-difficulty-field-absent.json",
+      "sha256": "1e934f9baf79bbe7bf656fb9f3f30a759718ccece7d68dabf63ec09437ad2d53"
+    },
+    {
+      "path": "examples/reference-cases/ref-10-no-official-version.json",
+      "sha256": "dff2aa6b48125b6009e2f8f1c66844e0b53c70beee0ccbb54b4baf3087a2765d"
+    },
+    {
+      "path": "examples/reference-cases/ref-11-wrong-answer.json",
+      "sha256": "6fc6f56be3fdb892ce26368fd43214650ebc85040d9a9d5f2399627a75668c7e"
+    },
+    {
+      "path": "examples/reference-cases/ref-12-resolved-answer.json",
+      "sha256": "5b7910240f4fe7dc315ce1eb30da0a2d44c837cfa9ae85754a91ce029d278dec"
+    },
+    {
+      "path": "examples/reference-cases/ref-13-single-journey-amounts.json",
+      "sha256": "b7690c4153c6f9a4639342ed3e8af54459fdecdf4ea1b37bcf7ccd6aea5cfd90"
+    },
+    {
+      "path": "examples/simulation-request.json",
+      "sha256": "93e870051100ed0724253ada5715d2ccad4c6962f8d9107567b12ee293ba409e"
+    },
+    {
+      "path": "examples/simulation-response.json",
+      "sha256": "3064bdcb3c9cc75124c3c361a73728f6859c4822ea4162f1cfea57aeab0f8078"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "aad2524695751158778be87332c5976ba1a61788b039096add9f7291e314907e"
+    },
+    {
+      "path": "package.json",
+      "sha256": "8de4604561ca2b9abc445af91df271025c317884dd8130c5c7dd8d92449e16f4"
+    },
+    {
+      "path": "scripts/gen-engine-version.mjs",
+      "sha256": "65691fd90fc875c07925e9aa971e995df72ffe4628a6f578a4a996366ca23426"
+    },
+    {
+      "path": "src/index.ts",
+      "sha256": "dd39bd4718831c035d5123a8a397900b1249553a8bcb1c691d53ef99c1b6c855"
+    },
+    {
+      "path": "src/main.ts",
+      "sha256": "4327f5918a93f735886f071cd60bcb2b42a7a5bee60dc9089d199720f9d6576d"
+    },
+    {
+      "path": "src/package.json",
+      "sha256": "3ca9d4afd21425087cf31893b8f9f63c81b0b8408db5e343ca76e5f8aa26ab9a"
+    },
+    {
+      "path": "src/types.ts",
+      "sha256": "c3350b864daef5092e45f79e352fa33291ef2507d807e4de7b56df10b1995f95"
+    },
+    {
+      "path": "test/api.test.mjs",
+      "sha256": "662cf02dad3a79d4d8753f649fd418502bdc6aa4264a7fa097e8dc1f5baa5565"
+    },
+    {
+      "path": "test/engine-version.test.mjs",
+      "sha256": "d8de650b1ec9e26a099cca2d6e8244af26ee8f2b4f8a8bb2b3a937a334e96376"
+    },
+    {
+      "path": "test/io-guard.mts",
+      "sha256": "7668b5c43146ed8199c0e94bf53bb7ac41b9a2a63a1a8ab37825a5a21666ff2c"
+    },
+    {
+      "path": "test/purity.test.mjs",
+      "sha256": "28b75ab7669864279a72c110784b1b0e3f164a010a6e791fe5432244f9b191f2"
+    },
+    {
+      "path": "test/reference-cases.test.mjs",
+      "sha256": "89833da67f844bb340811d4af6e328db55951f5129bbe51855716d1877b1b4d7"
+    },
+    {
+      "path": "test/scoring-rules.test.mjs",
+      "sha256": "46b12ade71276ecbf9bc125381fa53c22596e5514b57edba0aee39e7316621e3"
+    },
+    {
+      "path": "test/support/reference-compare.mjs",
+      "sha256": "ee42bb7e4a65c78de890278a5b3e34161cebbaf92278905d7031e2d208216181"
+    },
+    {
+      "path": "tsconfig.json",
+      "sha256": "702612b3f996e80f94e795db4563269ab01250eab4c0dbd25d316040aef9f87c"
+    }
+  ]
+}
