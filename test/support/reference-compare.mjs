@@ -17,6 +17,7 @@ export function project(result) {
       rectified: s.rectified,
       hitPoints: s.hitPoints,
       speedBonus: s.speedBonus,
+      difficultyBonus: s.difficultyBonus,
       meritPosition: s.meritPosition,
       difficultyMultiplier: s.difficultyMultiplier,
       selectedEventLabelId: s.selectedEventLabelId,
@@ -34,6 +35,7 @@ export function project(result) {
       correctCount: p.correctCount,
       totalBase: p.totalBase,
       totalBonus: p.totalBonus,
+      totalDifficultyBonus: p.totalDifficultyBonus,
       finalScore: p.finalScore,
       rounds: p.rounds.map((r) => ({
         roundId: r.roundId,
@@ -43,6 +45,7 @@ export function project(result) {
         rectified: r.rectified,
         base: r.base,
         bonus: r.bonus,
+        difficultyBonus: r.difficultyBonus,
         meritPosition: r.meritPosition,
       })),
     };

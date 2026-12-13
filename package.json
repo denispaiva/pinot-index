@@ -1,6 +1,6 @@
 {
   "name": "pinot-index",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Motor de puntajes para catas a ciegas con dinámica de juego: función pura, sin I/O. Incluye una API HTTP de simulación.",
   "license": "Apache-2.0",
   "private": true,

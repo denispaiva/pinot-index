@@ -1,4 +1,4 @@
-# Reglas de puntaje · versión 1.0.0
+# Reglas de puntaje · versión 2.0.0
 
 Estas son las reglas que aplica `computeJourneyScores`. Están numeradas R1 a R11, más FR-002.
 Cada una tiene al menos un caso en [`examples/reference-cases/`](../examples/reference-cases/).
@@ -54,19 +54,33 @@ otro en UTC−3): los dos tienen mérito 1, y caro, que acierta después, tiene 
 ## R5 · Puntaje base
 
 ```
-base = redondear(100 × multiplicador del vino correcto)
+base = 100 por acierto válido
 ```
 
-Cero si la jugada no acierta. Con multiplicador 1,5, un acierto vale 150.
+Cero si la jugada no acierta. La dificultad ya no cambia el valor principal del acierto.
 
 ## R6 · Bonus de llegada
 
 ```
-bonus = redondear(100 ÷ posición de mérito)
+presupuesto de velocidad de la ronda = parte de 20 puntos repartida entre todas las rondas
+bonus = redondear a centésimos(presupuesto de velocidad de la ronda ÷ posición de mérito)
 ```
 
-Depende de la posición, no del tiempo transcurrido: mérito 1 → 100, 2 → 50, 3 → 33, 4 → 25.
-Cero si la jugada no acierta, y cero por FR-002.
+Depende de la posición, no del tiempo transcurrido. El presupuesto total de velocidad de la
+jornada es exactamente 20 puntos; al dividirlo se asignan primero los centésimos sobrantes a las
+primeras rondas. Cero si la jugada no acierta, y cero por FR-002.
+
+La dificultad aporta un componente separado:
+
+```
+presupuesto de dificultad de la ronda = parte de 5 puntos repartida entre todas las rondas
+dificultad normalizada = limitar(multiplicador − 1, entre 0 y 1)
+bonus de dificultad = redondear a centésimos(presupuesto de dificultad × dificultad normalizada)
+```
+
+Por eso, en toda la jornada velocidad y dificultad juntas aportan como máximo 25 puntos por
+participante, mientras que cada acierto aporta 100. Un participante con más aciertos siempre
+supera a uno con menos, aunque este último responda primero y tenga mayor dificultad.
 
 ## FR-002 · Cambiar de opinión en la revisión anula el bonus
 
@@ -76,7 +90,7 @@ llegado primero. El acierto, el puntaje base y la posición no cambian.
 El motor lo decide por la marca `rectified` de la jugada, que significa «la selección final es
 distinta de la primera». Volver a la elección original no cuenta como cambio, y votar tarde sin
 cambiar tampoco. En el ejemplo, caro empieza con `l-2`, corrige a `l-1` y acierta: base 100,
-mérito 3, bonus 0.
+mérito 3, bonus de velocidad 0. El bonus de dificultad no se anula.
 
 ## R7 · Multiplicador vigente
 
@@ -94,15 +108,22 @@ Al cerrar la jornada, cada vino que fue respuesta correcta actualiza su registro
 ```
 tasa bayesiana = (30 × tasa previa + aciertos) ÷ (30 + intentos)
 dificultad     = 1 − tasa bayesiana
-multiplicador  = redondear((1 + dificultad) × 100) ÷ 100
+objetivo       = 1 + dificultad
+inferior       = ceil(100 × max(1, vigente − 0,05)) ÷ 100
+superior       = floor(100 × min(2, vigente + 0,05)) ÷ 100
+multiplicador  = limitar(redondear(objetivo, 2 decimales), inferior, superior)
 ```
 
 `aciertos` e `intentos` incluyen la historia previa más lo de esta jornada. La tasa previa por
 defecto es `1 ÷ cantidad de etiquetas` de la jornada. La tasa bayesiana y la dificultad se
 redondean a 4 decimales; el multiplicador, a 2.
 
-En el ejemplo, `wine-sur` traía 20 intentos y 4 aciertos con tasa previa 0,25, y en la ronda 2
-suma 3 intentos y 2 aciertos: (30 × 0,25 + 6) ÷ (30 + 23) = 0,2547; el nuevo multiplicador es 1,75.
+Los límites centesimales evitan que el redondeo exceda el paso si el valor vigente trae más de
+dos decimales. El multiplicador queda además limitado al intervalo 1–2. En el ejemplo,
+`wine-sur` traía 20
+intentos, 4 aciertos, tasa previa 0,25 y multiplicador 1,5. En la ronda 2 suma 3 intentos y 2
+aciertos: el objetivo es 1,75, pero el paso progresivo deja el nuevo multiplicador en 1,55.
+Todas las rondas del mismo vino se acumulan antes de aplicar un único paso por jornada.
 
 ## R9 · Qué suma al índice
 
@@ -115,7 +136,7 @@ puntúa pero cuenta como intento: eso es lo que hace difícil a un vino.
 ## R10 · Total de la jornada
 
 ```
-puntaje final = suma de bases + suma de bonus
+puntaje final = suma de bases + suma de bonus de velocidad + suma de bonus de dificultad
 ```
 
 El motor devuelve también la cantidad de aciertos y los montos a sumar en tablas acumuladas.

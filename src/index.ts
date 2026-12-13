@@ -17,6 +17,12 @@ const MULTIPLIER_WHEN_DOC_ABSENT = 1;
 
 const PRIOR_HIT_RATE_WITHOUT_LABELS = 0.2;
 
+const HIT_POINTS = 100;
+const SPEED_BUDGET_CENTS = 2000;
+const DIFFICULTY_BUDGET_CENTS = 500;
+
+const MAX_MULTIPLIER_STEP = 0.05;
+
 const MAX_PERSISTABLE_MILLIS = 253402300799999;
 
 type PlayRow = {
@@ -38,8 +44,19 @@ type RoundTally = {
   rectified: boolean;
   base: number;
   bonus: number;
+  difficultyBonus: number;
   merit: number;
 };
+
+function roundBudgetCents(
+  totalCents: number,
+  roundIndex: number,
+  roundCount: number,
+): number {
+  if (roundCount === 0) return 0;
+  const quotient = Math.floor(totalCents / roundCount);
+  return quotient + (roundIndex < totalCents % roundCount ? 1 : 0);
+}
 
 function resolveOfficialVote(
   versions: ResolvedEventInput['players'][number]['versions'],
@@ -150,7 +167,7 @@ export function computeJourneyScores(input: ResolvedEventInput): ScoringResult {
     { attempts: number; hits: number }
   >();
 
-  for (const round of input.rounds) {
+  for (const [roundIndex, round] of input.rounds.entries()) {
     const correctLabelId = round.correctEventLabelId;
     const correctWineId = labels.get(correctLabelId)?.wineId ?? '';
     const multiplier = currentMultiplier(correctWineId);
@@ -170,9 +187,25 @@ export function computeJourneyScores(input: ResolvedEventInput): ScoringResult {
     for (const play of roundPlays) {
       const correct = !play.invalidated && play.finalLabel === correctLabelId;
       const merit = merits.get(play.participantId) ?? 0;
-      const base = correct ? Math.round(100 * multiplier) : 0;
+      const base = correct ? HIT_POINTS : 0;
+      const speedBudgetCents = roundBudgetCents(
+        SPEED_BUDGET_CENTS,
+        roundIndex,
+        input.rounds.length,
+      );
       const bonus =
-        correct && merit > 0 && !play.rectified ? Math.round(100 / merit) : 0;
+        correct && merit > 0 && !play.rectified
+          ? Math.round(speedBudgetCents / merit) / 100
+          : 0;
+      const difficultyBudgetCents = roundBudgetCents(
+        DIFFICULTY_BUDGET_CENTS,
+        roundIndex,
+        input.rounds.length,
+      );
+      const normalizedDifficulty = Math.min(1, Math.max(0, multiplier - 1));
+      const difficultyBonus = correct
+        ? Math.round(difficultyBudgetCents * normalizedDifficulty) / 100
+        : 0;
 
       const tallies =
         perParticipant.get(play.participantId) ?? new Map<string, RoundTally>();
@@ -183,6 +216,7 @@ export function computeJourneyScores(input: ResolvedEventInput): ScoringResult {
         rectified: play.rectified,
         base,
         bonus,
+        difficultyBonus,
         merit,
       });
       perParticipant.set(play.participantId, tallies);
@@ -200,6 +234,7 @@ export function computeJourneyScores(input: ResolvedEventInput): ScoringResult {
         rectified: play.rectified,
         hitPoints: base,
         speedBonus: bonus,
+        difficultyBonus,
         meritPosition: merit || null,
         difficultyMultiplier: multiplier,
         officialVersionId: play.officialVersionId,
@@ -245,6 +280,15 @@ export function computeJourneyScores(input: ResolvedEventInput): ScoringResult {
     const bayes =
       (PRIOR_WEIGHT * previous.priorHitRate + hits) / (PRIOR_WEIGHT + attempts);
     const difficulty = 1 - bayes;
+    const targetMultiplier = 1 + difficulty;
+    const lowerBound = Math.max(1, previous.multiplier - MAX_MULTIPLIER_STEP);
+    const upperBound = Math.min(2, previous.multiplier + MAX_MULTIPLIER_STEP);
+    const lowerCents = Math.ceil((lowerBound - Number.EPSILON) * 100);
+    const upperCents = Math.floor((upperBound + Number.EPSILON) * 100);
+    const progressiveMultiplierCents = Math.min(
+      upperCents,
+      Math.max(lowerCents, Math.round(targetMultiplier * 100)),
+    );
 
     multiplierDeltas.push({
       wineId,
@@ -254,7 +298,7 @@ export function computeJourneyScores(input: ResolvedEventInput): ScoringResult {
       priorHitRate: previous.priorHitRate,
       bayesianHitRate: Math.round(bayes * 10000) / 10000,
       difficulty: Math.round(difficulty * 10000) / 10000,
-      difficultyMultiplier: Math.round((1 + difficulty) * 100) / 100,
+      difficultyMultiplier: progressiveMultiplierCents / 100,
     });
   }
 
@@ -263,12 +307,14 @@ export function computeJourneyScores(input: ResolvedEventInput): ScoringResult {
   for (const [participantId, tallies] of perParticipant) {
     let correctCount = 0;
     let totalBase = 0;
-    let totalBonus = 0;
+    let totalBonusCents = 0;
+    let totalDifficultyBonusCents = 0;
     const rounds: PlayerRoundDetail[] = [];
     for (const [roundId, tally] of tallies) {
       correctCount += tally.correct ? 1 : 0;
       totalBase += tally.base;
-      totalBonus += tally.bonus;
+      totalBonusCents += Math.round(tally.bonus * 100);
+      totalDifficultyBonusCents += Math.round(tally.difficultyBonus * 100);
       rounds.push({
         roundId,
         pickedEventLabelId: tally.picked,
@@ -277,16 +323,21 @@ export function computeJourneyScores(input: ResolvedEventInput): ScoringResult {
         rectified: tally.rectified,
         base: tally.base,
         bonus: tally.bonus,
+        difficultyBonus: tally.difficultyBonus,
         meritPosition: tally.merit,
       });
     }
-    const finalScore = totalBase + totalBonus;
+    const totalBonus = totalBonusCents / 100;
+    const totalDifficultyBonus = totalDifficultyBonusCents / 100;
+    const finalScore =
+      (totalBase * 100 + totalBonusCents + totalDifficultyBonusCents) / 100;
 
     playerScores.push({
       participantId,
       correctCount,
       totalBase,
       totalBonus,
+      totalDifficultyBonus,
       finalScore,
       rounds,
     });

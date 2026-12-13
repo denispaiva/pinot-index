@@ -62,6 +62,7 @@ export interface PlayerRoundScore {
   rectified: boolean;
   hitPoints: number;
   speedBonus: number;
+  difficultyBonus: number;
   meritPosition: number | null;
   difficultyMultiplier: number;
   officialVersionId: string | null;
@@ -77,6 +78,7 @@ export interface PlayerRoundDetail {
   rectified: boolean;
   base: number;
   bonus: number;
+  difficultyBonus: number;
   meritPosition: number;
 }
 
@@ -85,6 +87,7 @@ export interface PlayerScore {
   correctCount: number;
   totalBase: number;
   totalBonus: number;
+  totalDifficultyBonus: number;
   finalScore: number;
   rounds: PlayerRoundDetail[];
 }

@@ -1,10 +1,11 @@
 {
   "id": "ref-03-no-rectification",
   "rules": [
-    "R1"
+    "R1",
+    "SCORING-2.0"
   ],
-  "description": "Control del caso 02: una sola versión, sin rectificación; conserva el bonus.",
-  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "description": "Control del caso 02: una sola versión, sin rectificación; conserva la velocidad.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con SCORING-2.0 aplicada a la captura. No se obtuvo ejecutando este paquete.",
   "request": {
     "scenario": {
       "id": "ref-03-no-rectification",
@@ -86,7 +87,8 @@
         "invalidatedReason": null,
         "rectified": false,
         "hitPoints": 100,
-        "speedBonus": 100,
+        "speedBonus": 20,
+        "difficultyBonus": 0,
         "meritPosition": 1,
         "difficultyMultiplier": 1,
         "selectedEventLabelId": "label-a",
@@ -102,8 +104,9 @@
       "p-ana": {
         "correctCount": 1,
         "totalBase": 100,
-        "totalBonus": 100,
-        "finalScore": 200,
+        "totalBonus": 20,
+        "totalDifficultyBonus": 0,
+        "finalScore": 120,
         "rounds": [
           {
             "roundId": "round-1",
@@ -112,7 +115,8 @@
             "invalidated": false,
             "rectified": false,
             "base": 100,
-            "bonus": 100,
+            "bonus": 20,
+            "difficultyBonus": 0,
             "meritPosition": 1
           }
         ]

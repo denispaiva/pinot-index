@@ -2,10 +2,11 @@
   "id": "ref-02-rectification",
   "rules": [
     "R1",
-    "FR-002"
+    "FR-002",
+    "SCORING-2.0"
   ],
   "description": "Cambia de selección en la revisión y termina acertando: conserva base, acierto y mérito, pero el bonus es 0 (FR-002).",
-  "expectedSource": "Resultado capturado del motor anterior a la extracción, con FR-002 aplicada a la captura. No se obtuvo ejecutando este paquete.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con FR-002, SCORING-2.0 aplicada a la captura. No se obtuvo ejecutando este paquete.",
   "request": {
     "scenario": {
       "id": "ref-02-rectification",
@@ -110,6 +111,7 @@
         "rectified": true,
         "hitPoints": 100,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": 1,
         "difficultyMultiplier": 1,
         "selectedEventLabelId": "label-a",
@@ -126,6 +128,7 @@
         "correctCount": 1,
         "totalBase": 100,
         "totalBonus": 0,
+        "totalDifficultyBonus": 0,
         "finalScore": 100,
         "rounds": [
           {
@@ -136,6 +139,7 @@
             "rectified": true,
             "base": 100,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 1
           }
         ]
@@ -158,7 +162,7 @@
         "priorHitRate": 0.5,
         "bayesianHitRate": 0.5161,
         "difficulty": 0.4839,
-        "difficultyMultiplier": 1.48
+        "difficultyMultiplier": 1.05
       }
     }
   }

@@ -2,10 +2,11 @@
   "id": "ref-07-difficulty-history",
   "rules": [
     "R7",
-    "R8"
+    "R8",
+    "SCORING-2.0"
   ],
-  "description": "El vino trae historial (40 intentos, 8 aciertos, multiplicador 1,65): base 165 y actualización bayesiana con prior 30.",
-  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "description": "El vino trae historial (40 intentos, 8 aciertos, multiplicador 1,65): base 100, plus de dificultad y actualización progresiva.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con SCORING-2.0 aplicada a la captura. No se obtuvo ejecutando este paquete.",
   "request": {
     "scenario": {
       "id": "ref-07-difficulty-history",
@@ -102,8 +103,9 @@
         "invalidated": false,
         "invalidatedReason": null,
         "rectified": false,
-        "hitPoints": 165,
-        "speedBonus": 100,
+        "hitPoints": 100,
+        "speedBonus": 20,
+        "difficultyBonus": 3.25,
         "meritPosition": 1,
         "difficultyMultiplier": 1.65,
         "selectedEventLabelId": "label-a",
@@ -118,9 +120,10 @@
     "players": {
       "p-ana": {
         "correctCount": 1,
-        "totalBase": 165,
-        "totalBonus": 100,
-        "finalScore": 265,
+        "totalBase": 100,
+        "totalBonus": 20,
+        "totalDifficultyBonus": 3.25,
+        "finalScore": 123.25,
         "rounds": [
           {
             "roundId": "round-1",
@@ -128,8 +131,9 @@
             "correct": true,
             "invalidated": false,
             "rectified": false,
-            "base": 165,
-            "bonus": 100,
+            "base": 100,
+            "bonus": 20,
+            "difficultyBonus": 3.25,
             "meritPosition": 1
           }
         ]
@@ -152,7 +156,7 @@
         "priorHitRate": 0.2,
         "bayesianHitRate": 0.2113,
         "difficulty": 0.7887,
-        "difficultyMultiplier": 1.79
+        "difficultyMultiplier": 1.7
       }
     }
   }

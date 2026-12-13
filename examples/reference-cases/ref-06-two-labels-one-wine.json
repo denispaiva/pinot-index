@@ -1,10 +1,11 @@
 {
   "id": "ref-06-two-labels-one-wine",
   "rules": [
-    "R2"
+    "R2",
+    "SCORING-2.0"
   ],
   "description": "Dos etiquetas distintas del mismo vino en dos rondas: la invalidación es por vino, no por etiqueta.",
-  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con SCORING-2.0 aplicada a la captura. No se obtuvo ejecutando este paquete.",
   "request": {
     "scenario": {
       "id": "ref-06-two-labels-one-wine",
@@ -141,6 +142,7 @@
         "rectified": false,
         "hitPoints": 0,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": null,
         "difficultyMultiplier": 1,
         "selectedEventLabelId": "label-a",
@@ -158,6 +160,7 @@
         "rectified": false,
         "hitPoints": 0,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": null,
         "difficultyMultiplier": 1,
         "selectedEventLabelId": "label-a2",
@@ -174,6 +177,7 @@
         "correctCount": 0,
         "totalBase": 0,
         "totalBonus": 0,
+        "totalDifficultyBonus": 0,
         "finalScore": 0,
         "rounds": [
           {
@@ -184,6 +188,7 @@
             "rectified": false,
             "base": 0,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 0
           },
           {
@@ -194,6 +199,7 @@
             "rectified": false,
             "base": 0,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 0
           }
         ]
@@ -223,7 +229,7 @@
         "priorHitRate": 0.3333333333333333,
         "bayesianHitRate": 0.3333,
         "difficulty": 0.6667,
-        "difficultyMultiplier": 1.67
+        "difficultyMultiplier": 1.05
       },
       "wine-sur": {
         "attempts": 0,
@@ -232,7 +238,7 @@
         "priorHitRate": 0.3333333333333333,
         "bayesianHitRate": 0.3333,
         "difficulty": 0.6667,
-        "difficultyMultiplier": 1.67
+        "difficultyMultiplier": 1.05
       }
     }
   }

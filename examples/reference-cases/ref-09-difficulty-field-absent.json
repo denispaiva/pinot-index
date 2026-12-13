@@ -1,10 +1,11 @@
 {
   "id": "ref-09-difficulty-field-absent",
   "rules": [
-    "R7"
+    "R7",
+    "SCORING-2.0"
   ],
   "description": "El vino tiene registro sin multiplicador: se usa 1,8.",
-  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con SCORING-2.0 aplicada a la captura. No se obtuvo ejecutando este paquete.",
   "request": {
     "scenario": {
       "id": "ref-09-difficulty-field-absent",
@@ -101,8 +102,9 @@
         "invalidated": false,
         "invalidatedReason": null,
         "rectified": false,
-        "hitPoints": 180,
-        "speedBonus": 100,
+        "hitPoints": 100,
+        "speedBonus": 20,
+        "difficultyBonus": 4,
         "meritPosition": 1,
         "difficultyMultiplier": 1.8,
         "selectedEventLabelId": "label-a",
@@ -117,9 +119,10 @@
     "players": {
       "p-ana": {
         "correctCount": 1,
-        "totalBase": 180,
-        "totalBonus": 100,
-        "finalScore": 280,
+        "totalBase": 100,
+        "totalBonus": 20,
+        "totalDifficultyBonus": 4,
+        "finalScore": 124,
         "rounds": [
           {
             "roundId": "round-1",
@@ -127,8 +130,9 @@
             "correct": true,
             "invalidated": false,
             "rectified": false,
-            "base": 180,
-            "bonus": 100,
+            "base": 100,
+            "bonus": 20,
+            "difficultyBonus": 4,
             "meritPosition": 1
           }
         ]
@@ -151,7 +155,7 @@
         "priorHitRate": 0.25,
         "bayesianHitRate": 0.2674,
         "difficulty": 0.7326,
-        "difficultyMultiplier": 1.73
+        "difficultyMultiplier": 1.75
       }
     }
   }

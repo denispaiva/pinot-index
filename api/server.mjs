@@ -1,4 +1,4 @@
-// Servidor HTTP de simulación: POST /v1/simulations. Sin dependencias, sin
+// Servidor HTTP de simulación: POST /v2/simulations. Sin dependencias, sin
 // base de datos, sin credenciales. El cálculo lo hace el paquete del motor.
 //
 //   npm run build && npm start             # escucha en 127.0.0.1:8787
@@ -78,8 +78,8 @@ export function createServer({ engine, log = process.env.PINOT_API_LOG !== 'off'
         if (req.method !== 'GET') return sendJson(res, 405, errorBody('method_not_allowed', 'Usar GET.'), { allow: 'GET' });
         return sendJson(res, 200, { status: 'ok', engine: { name: 'pinot-index', version: motor.ENGINE_VERSION } });
       }
-      if (path !== '/v1/simulations') {
-        return sendJson(res, 404, errorBody('not_found', 'Ruta inexistente. Ver POST /v1/simulations.'));
+      if (path !== '/v2/simulations') {
+        return sendJson(res, 404, errorBody('not_found', 'Ruta inexistente. Ver POST /v2/simulations.'));
       }
       if (req.method !== 'POST') {
         return sendJson(res, 405, errorBody('method_not_allowed', 'Usar POST.'), { allow: 'POST' });
@@ -120,7 +120,7 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const server = createServer();
   server.listen(port, host, () => {
     const { address, port: bound } = server.address();
-    console.log(`pinot-index API en http://${address}:${bound}/v1/simulations`);
+    console.log(`pinot-index API en http://${address}:${bound}/v2/simulations`);
   });
   const stop = () => server.close(() => process.exit(0));
   process.on('SIGTERM', stop);

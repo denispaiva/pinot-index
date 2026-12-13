@@ -7,7 +7,7 @@
 // Contrato HTTP en docs/api.md.
 
 /** Versión del contrato HTTP. Avanza por separado de la versión del motor. */
-export const CONTRACT_VERSION = '1.0.0';
+export const CONTRACT_VERSION = '2.0.0';
 
 /** Techo de fecha admitido por el contrato del motor: 9999-12-31T23:59:59.999Z. */
 const MAX_ADMITTED_MILLIS = 253402300799999;
@@ -372,6 +372,7 @@ export function classify(playerScores) {
       correctCount: player.correctCount,
       totalBase: player.totalBase,
       totalBonus: player.totalBonus,
+      totalDifficultyBonus: player.totalDifficultyBonus,
     };
   });
 }

@@ -2,10 +2,11 @@
   "id": "ref-05-duplicate-wine",
   "rules": [
     "R2",
-    "R9"
+    "R9",
+    "SCORING-2.0"
   ],
   "description": "El mismo vino elegido en dos rondas: las dos jugadas quedan invalidadas y no cuentan como intento.",
-  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con SCORING-2.0 aplicada a la captura. No se obtuvo ejecutando este paquete.",
   "request": {
     "scenario": {
       "id": "ref-05-duplicate-wine",
@@ -134,6 +135,7 @@
         "rectified": false,
         "hitPoints": 0,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": null,
         "difficultyMultiplier": 1,
         "selectedEventLabelId": "label-a",
@@ -151,6 +153,7 @@
         "rectified": false,
         "hitPoints": 0,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": null,
         "difficultyMultiplier": 1,
         "selectedEventLabelId": "label-a",
@@ -167,6 +170,7 @@
         "correctCount": 0,
         "totalBase": 0,
         "totalBonus": 0,
+        "totalDifficultyBonus": 0,
         "finalScore": 0,
         "rounds": [
           {
@@ -177,6 +181,7 @@
             "rectified": false,
             "base": 0,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 0
           },
           {
@@ -187,6 +192,7 @@
             "rectified": false,
             "base": 0,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 0
           }
         ]
@@ -216,7 +222,7 @@
         "priorHitRate": 0.5,
         "bayesianHitRate": 0.5,
         "difficulty": 0.5,
-        "difficultyMultiplier": 1.5
+        "difficultyMultiplier": 1.05
       },
       "wine-sur": {
         "attempts": 0,
@@ -225,7 +231,7 @@
         "priorHitRate": 0.5,
         "bayesianHitRate": 0.5,
         "difficulty": 0.5,
-        "difficultyMultiplier": 1.5
+        "difficultyMultiplier": 1.05
       }
     }
   }

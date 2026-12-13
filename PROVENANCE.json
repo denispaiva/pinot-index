@@ -2,9 +2,9 @@
   "edition": "public",
   "engine": {
     "name": "pinot-index",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
-  "httpContractVersion": "1.0.0",
+  "httpContractVersion": "2.0.0",
   "files": [
     {
       "path": ".gitignore",
@@ -20,95 +20,95 @@
     },
     {
       "path": "README.md",
-      "sha256": "425b089673abd8c1b410545f7ee8fe31b0fda8722b322ce0bdc3e121b5e6cb60"
+      "sha256": "bf6778f832f1293002844319143bac638bf8843b49940ec638aaf2746a155fe7"
     },
     {
       "path": "api/server.mjs",
-      "sha256": "7c42fd2b857240dba80ba263d137af9c4572ce5ef813b89af14c2d9ffaafb08d"
+      "sha256": "f67e83a5cb9e7007b421954ba7a8a3af7cb4895548c9ff4643bc9a21999d9bad"
     },
     {
       "path": "api/simulation.mjs",
-      "sha256": "d174ad7158d4c90c4cf825ba3b75e4cdd5db7889bebd3e682ace121499cf13f5"
+      "sha256": "91976d1330ed664c410701e20c7ec6623989fe3adcbab046fb1aa2cd8fb1d2c9"
     },
     {
       "path": "docs/api.md",
-      "sha256": "fd7ce8851855612fc03a03a49f9c6104dd18afb952ab2831056b03f87b6fda7a"
+      "sha256": "76117ee878651a1af201cbe2a8b3cd9f65c26711f1352b71cc5751bb1c3547f2"
     },
     {
       "path": "docs/rules.md",
-      "sha256": "a32497717c32e352aedd498bf770b59d8528f68dac1a6ccd1900e27e18a0c064"
+      "sha256": "3c655d33b1d8b9b40546a7ee8287bb1c66d5b71e350d9c2c1cc49d3b5cfe4ce5"
     },
     {
       "path": "docs/versioning.md",
-      "sha256": "2d815a0e568a7435cd37d88ccbfd5f880c01fafb5a2657f59da17106fd3a38f5"
+      "sha256": "6bff7922ae414f329558bafbd8798171898185c2081c994913262698bd385661"
     },
     {
       "path": "examples/reference-cases/ref-01-happy-path.json",
-      "sha256": "019654b106f73e02e8d5c677e93d755a0c8905bc9aee54203ec981105e636001"
+      "sha256": "d3042a4251a32570f1c7de59619a169fee1860290b4f6af94436f8fccd978874"
     },
     {
       "path": "examples/reference-cases/ref-02-rectification.json",
-      "sha256": "58abd9d8626a7c1fe4c27fba7b9803c53aac5e70296abc3fa63dedb3ee785abd"
+      "sha256": "348f385506dfccb04e5b3137282006dd94bbcf204aa452740e74c4e615dad2eb"
     },
     {
       "path": "examples/reference-cases/ref-03-no-rectification.json",
-      "sha256": "b8c108ec5208d0bce9481c9f784d53a941930f7978f07d579c2f56af759bcd02"
+      "sha256": "a19544e0d3a0ccf827398ca23c8108a270dc0cf46057e56aa54ad9f139391b6a"
     },
     {
       "path": "examples/reference-cases/ref-04-merit-tie.json",
-      "sha256": "2169cab29a334a924af7a77a1c624f6259d04444782246c21c779f861f03ae1d"
+      "sha256": "039604fc874123e734ab90b3638ca5eedbb2666116e8758a161e5787f197ea8f"
     },
     {
       "path": "examples/reference-cases/ref-05-duplicate-wine.json",
-      "sha256": "4726f6e11184fe408e8c341e122285c03c63742f6e74378fa6d98d250753a200"
+      "sha256": "d0ae44b0f2f18016815a5e880b21d9ddcda193dee858595bb844fc177e69109c"
     },
     {
       "path": "examples/reference-cases/ref-06-two-labels-one-wine.json",
-      "sha256": "11f7766a6f1eb2589c25d852189185a2d4d75049f1f67c688e00fa010e0eae5f"
+      "sha256": "761b806de87ac5fd16364f749917e42ef067f03b432f54d8dfbc2d356803d55b"
     },
     {
       "path": "examples/reference-cases/ref-07-difficulty-history.json",
-      "sha256": "316440045d878ab99ec8ea6a3f0eef7ea75d5b1c8b2132a10f87fa7f4c7d7bad"
+      "sha256": "d237288e24dfd4e5b8cce5f1fb3c116452d6aef241184e9dc77ff00afd666062"
     },
     {
       "path": "examples/reference-cases/ref-08-difficulty-cold-start.json",
-      "sha256": "894975ef399472e1e8a83352cdcd808e5daf8df6aa923db1cbfb031326c403f6"
+      "sha256": "29ee94620d09f33958de6733e1a9c79013e9b786a6d53fedc55e99e3d387ddf6"
     },
     {
       "path": "examples/reference-cases/ref-09-difficulty-field-absent.json",
-      "sha256": "1e934f9baf79bbe7bf656fb9f3f30a759718ccece7d68dabf63ec09437ad2d53"
+      "sha256": "54e57128be016e28d4710432faf136016f3603ab0f13519d88c8dada6d1e04d6"
     },
     {
       "path": "examples/reference-cases/ref-10-no-official-version.json",
-      "sha256": "dff2aa6b48125b6009e2f8f1c66844e0b53c70beee0ccbb54b4baf3087a2765d"
+      "sha256": "8a99c0f0ed5724a0130db1f872e8ec5d545979604ca7814947094e5b1043f385"
     },
     {
       "path": "examples/reference-cases/ref-11-wrong-answer.json",
-      "sha256": "6fc6f56be3fdb892ce26368fd43214650ebc85040d9a9d5f2399627a75668c7e"
+      "sha256": "9905943c08297d9cec65896a979e5befae181b4c1005e1ee4420ffea79ced946"
     },
     {
       "path": "examples/reference-cases/ref-12-resolved-answer.json",
-      "sha256": "5b7910240f4fe7dc315ce1eb30da0a2d44c837cfa9ae85754a91ce029d278dec"
+      "sha256": "43dd2165b710a455ff848364809cce6fa237c554a2b86e88e884715357690ea3"
     },
     {
       "path": "examples/reference-cases/ref-13-single-journey-amounts.json",
-      "sha256": "b7690c4153c6f9a4639342ed3e8af54459fdecdf4ea1b37bcf7ccd6aea5cfd90"
+      "sha256": "440e62360dc37433bb5c42affe800007639318e8827c9cc9570cc53d5b1f961d"
     },
     {
       "path": "examples/simulation-request.json",
-      "sha256": "93e870051100ed0724253ada5715d2ccad4c6962f8d9107567b12ee293ba409e"
+      "sha256": "ab739acddb9dfdb93eaf3d442b940e345130e49ef56d4fb3410a420a6f35100b"
     },
     {
       "path": "examples/simulation-response.json",
-      "sha256": "3064bdcb3c9cc75124c3c361a73728f6859c4822ea4162f1cfea57aeab0f8078"
+      "sha256": "6115bb8cc7841d05fb8df8be2f855bcd51010969ab7f49287cdc6e4dced2ab9b"
     },
     {
       "path": "package-lock.json",
-      "sha256": "aad2524695751158778be87332c5976ba1a61788b039096add9f7291e314907e"
+      "sha256": "97aa4dc6e6ea3dd070b4d1f44a498f78478fc7efa391ade2afe7cef7790d5fa4"
     },
     {
       "path": "package.json",
-      "sha256": "8de4604561ca2b9abc445af91df271025c317884dd8130c5c7dd8d92449e16f4"
+      "sha256": "131fbf2e0b24f1a95969b96563d8ee863c711c1cfc07e18209c72196b83b3992"
     },
     {
       "path": "scripts/gen-engine-version.mjs",
@@ -116,7 +116,7 @@
     },
     {
       "path": "src/index.ts",
-      "sha256": "dd39bd4718831c035d5123a8a397900b1249553a8bcb1c691d53ef99c1b6c855"
+      "sha256": "7c6d70253a26d636565ce89c1bb260c21d9afb45bb4553e7b948dc75273774ca"
     },
     {
       "path": "src/main.ts",
@@ -128,11 +128,11 @@
     },
     {
       "path": "src/types.ts",
-      "sha256": "c3350b864daef5092e45f79e352fa33291ef2507d807e4de7b56df10b1995f95"
+      "sha256": "c82af772fc5a894e10775d21253f6bc00fbe4cc6b6f39a8c72cc0ab3332a42ad"
     },
     {
       "path": "test/api.test.mjs",
-      "sha256": "662cf02dad3a79d4d8753f649fd418502bdc6aa4264a7fa097e8dc1f5baa5565"
+      "sha256": "e7bab474384ed28be1bbcb20b8f9e6d5a7637909d2dc151b32932f85611b2e04"
     },
     {
       "path": "test/engine-version.test.mjs",
@@ -152,11 +152,11 @@
     },
     {
       "path": "test/scoring-rules.test.mjs",
-      "sha256": "46b12ade71276ecbf9bc125381fa53c22596e5514b57edba0aee39e7316621e3"
+      "sha256": "43401adac9fae108d244d6edbbbcfb0da52174fdedb03b8892b256ea8861f69f"
     },
     {
       "path": "test/support/reference-compare.mjs",
-      "sha256": "ee42bb7e4a65c78de890278a5b3e34161cebbaf92278905d7031e2d208216181"
+      "sha256": "6931a78ec86a8e5afa6842a7ec631e48d53c2f3262f258f9bbdb71a5c82e6130"
     },
     {
       "path": "tsconfig.json",

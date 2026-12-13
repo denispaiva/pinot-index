@@ -2,10 +2,11 @@
   "id": "ref-11-wrong-answer",
   "rules": [
     "R3",
-    "R9"
+    "R9",
+    "SCORING-2.0"
   ],
   "description": "Respuesta incorrecta: 0 puntos, pero suma un intento al vino correcto.",
-  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con SCORING-2.0 aplicada a la captura. No se obtuvo ejecutando este paquete.",
   "request": {
     "scenario": {
       "id": "ref-11-wrong-answer",
@@ -96,6 +97,7 @@
         "rectified": false,
         "hitPoints": 0,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": null,
         "difficultyMultiplier": 1,
         "selectedEventLabelId": "label-b",
@@ -112,6 +114,7 @@
         "correctCount": 0,
         "totalBase": 0,
         "totalBonus": 0,
+        "totalDifficultyBonus": 0,
         "finalScore": 0,
         "rounds": [
           {
@@ -122,6 +125,7 @@
             "rectified": false,
             "base": 0,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 0
           }
         ]
@@ -144,7 +148,7 @@
         "priorHitRate": 0.5,
         "bayesianHitRate": 0.4839,
         "difficulty": 0.5161,
-        "difficultyMultiplier": 1.52
+        "difficultyMultiplier": 1.05
       }
     }
   }

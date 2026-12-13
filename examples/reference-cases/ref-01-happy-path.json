@@ -3,10 +3,11 @@
   "rules": [
     "R3",
     "R5",
-    "R6"
+    "R6",
+    "SCORING-2.0"
   ],
-  "description": "Un acierto con mérito 1 y vino sin historial: base 100 y bonus 100.",
-  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "description": "Un acierto con mérito 1 y vino sin historial: base 100 y presupuesto de velocidad 20.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con SCORING-2.0 aplicada a la captura. No se obtuvo ejecutando este paquete.",
   "request": {
     "scenario": {
       "id": "ref-01-happy-path",
@@ -88,7 +89,8 @@
         "invalidatedReason": null,
         "rectified": false,
         "hitPoints": 100,
-        "speedBonus": 100,
+        "speedBonus": 20,
+        "difficultyBonus": 0,
         "meritPosition": 1,
         "difficultyMultiplier": 1,
         "selectedEventLabelId": "label-a",
@@ -104,8 +106,9 @@
       "p-ana": {
         "correctCount": 1,
         "totalBase": 100,
-        "totalBonus": 100,
-        "finalScore": 200,
+        "totalBonus": 20,
+        "totalDifficultyBonus": 0,
+        "finalScore": 120,
         "rounds": [
           {
             "roundId": "round-1",
@@ -114,7 +117,8 @@
             "invalidated": false,
             "rectified": false,
             "base": 100,
-            "bonus": 100,
+            "bonus": 20,
+            "difficultyBonus": 0,
             "meritPosition": 1
           }
         ]

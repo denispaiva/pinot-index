@@ -1,4 +1,4 @@
-// POST /v1/simulations por HTTP real, contra un servidor en un puerto efímero.
+// POST /v2/simulations por HTTP real, contra un servidor en un puerto efímero.
 // Requiere `npm run build`: la API usa el paquete compilado (lib/main.js).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,7 +28,7 @@ before(async () => {
 });
 after(() => new Promise((resolve) => server.close(resolve)));
 
-async function post(body, { path = '/v1/simulations', type = 'application/json', method = 'POST' } = {}) {
+async function post(body, { path = '/v2/simulations', type = 'application/json', method = 'POST' } = {}) {
   const originalLog = console.log;
   console.log = (...args) => logged.push(args.join(' '));
   try {
@@ -62,13 +62,13 @@ for (const c of cases) {
 test('jornada de ejemplo: puntajes calculados a mano', async () => {
   const { status, json } = await post(example);
   assert.equal(status, 200);
-  assert.equal(json.contractVersion, '1.0.0');
-  assert.equal(json.engine.version, '1.0.0');
+  assert.equal(json.contractVersion, '2.0.0');
+  assert.equal(json.engine.version, '2.0.0');
 
   const play = (p, r) => json.result.roundScores.find((s) => s.participantId === p && s.roundId === r);
   // Empate: el mismo instante escrito en dos zonas horarias comparte mérito 1.
   assert.deepStrictEqual([play('ana', 'r-1').meritPosition, play('beto', 'r-1').meritPosition], [1, 1]);
-  assert.deepStrictEqual([play('ana', 'r-1').speedBonus, play('beto', 'r-1').speedBonus], [100, 100]);
+  assert.deepStrictEqual([play('ana', 'r-1').speedBonus, play('beto', 'r-1').speedBonus], [6.67, 6.67]);
   // Rectificación: acierta con mérito 3 (después del empate) y pierde el bonus.
   assert.deepStrictEqual(
     { merit: play('caro', 'r-1').meritPosition, base: play('caro', 'r-1').hitPoints, bonus: play('caro', 'r-1').speedBonus },
@@ -79,16 +79,17 @@ test('jornada de ejemplo: puntajes calculados a mano', async () => {
     assert.equal(play('dani', r).invalidated, true);
     assert.equal(play('dani', r).invalidatedReason, 'duplicate_wine_selection');
   }
-  // Dificultad con historial: base = round(100 × 1,5) = 150.
-  assert.equal(play('ana', 'r-2').hitPoints, 150);
-  assert.equal(play('beto', 'r-2').speedBonus, 50);
+  // Dificultad con historial: la base sigue en 100 y el plus queda separado.
+  assert.equal(play('ana', 'r-2').hitPoints, 100);
+  assert.equal(play('ana', 'r-2').difficultyBonus, 0.84);
+  assert.equal(play('beto', 'r-2').speedBonus, 3.34);
 
   assert.deepStrictEqual(
     json.classification.map((c) => [c.position, c.participantId, c.finalScore, c.correctCount]),
     [
-      [1, 'beto', 550, 3],
-      [2, 'ana', 450, 2],
-      [3, 'caro', 300, 2],
+      [1, 'beto', 314.18, 3],
+      [2, 'ana', 214.18, 2],
+      [3, 'caro', 206.66, 2],
       [4, 'dani', 0, 0],
     ],
   );
@@ -97,11 +98,23 @@ test('jornada de ejemplo: puntajes calculados a mano', async () => {
   // R8: (30 × prior + aciertos) / (30 + intentos), prior por defecto 1/4.
   const update = Object.fromEntries(json.result.multiplierDeltas.map((d) => [d.wineId, [d.attempts, d.hits, d.bayesianHitRate, d.difficultyMultiplier]]));
   assert.deepStrictEqual(update, {
-    'wine-norte': [3, 3, 0.3182, 1.68],
-    'wine-sur': [23, 6, 0.2547, 1.75],
-    'wine-este': [3, 2, 0.2879, 1.71],
+    'wine-norte': [3, 3, 0.3182, 1.05],
+    'wine-sur': [23, 6, 0.2547, 1.55],
+    'wine-este': [3, 2, 0.2879, 1.05],
   });
   assert.deepStrictEqual(json.warnings, []);
+});
+
+test('2.0: la API expone por separado base, velocidad y dificultad', async () => {
+  const { status, json } = await post(example);
+  assert.equal(status, 200);
+  const ana = json.result.playerScores.find((score) => score.participantId === 'ana');
+  assert.equal(typeof ana.totalDifficultyBonus, 'number');
+  assert.equal(
+    ana.finalScore,
+    ana.totalBase + ana.totalBonus + ana.totalDifficultyBonus,
+  );
+  assert.ok(ana.rounds.every((round) => typeof round.difficultyBonus === 'number'));
 });
 
 test('la respuesta de ejemplo documentada es la que devuelve la API', async () => {
@@ -117,7 +130,7 @@ test('clasificación: los empates comparten posición y la siguiente salta', asy
     rectified: false,
     versions: [{ id: `${participantId}-${roundId}`, number: 1, phase: 'matching', labelId, submittedAt }],
   });
-  // ana y beto aciertan cada uno una ronda con mérito 1: 100 + 100 cada uno.
+  // ana y beto aciertan cada uno una ronda con mérito 1: 100 + 10 cada uno.
   const { status, json } = await post({
     scenario: {
       labels: [{ id: 'l-1', wineId: 'wine-norte' }, { id: 'l-2', wineId: 'wine-sur' }],
@@ -134,8 +147,8 @@ test('clasificación: los empates comparten posición y la siguiente salta', asy
   assert.deepStrictEqual(
     json.classification.map((c) => [c.position, c.participantId, c.finalScore]),
     [
-      [1, 'ana', 200],
-      [1, 'beto', 200],
+      [1, 'ana', 110],
+      [1, 'beto', 110],
       [3, 'caro', 0],
     ],
   );
@@ -148,8 +161,8 @@ test('advertencias que no cambian el cálculo', async () => {
   const { status, json } = await post(body);
   assert.equal(status, 200);
   assert.deepStrictEqual(json.warnings.map((w) => w.code), ['rectified_differs_from_versions']);
-  // El motor usa el valor recibido: sin rectificación, caro conserva el bonus de mérito 3.
-  assert.equal(json.result.roundScores.find((s) => s.participantId === 'caro' && s.roundId === 'r-1').speedBonus, 33);
+  // El motor usa el valor recibido: sin rectificación, caro conserva la velocidad de mérito 3.
+  assert.equal(json.result.roundScores.find((s) => s.participantId === 'caro' && s.roundId === 'r-1').speedBonus, 2.22);
 });
 
 test('referencias inválidas: 422 con la ruta de cada problema', async () => {
@@ -197,7 +210,7 @@ test('versión de motor no soportada: 422 explícito', async () => {
   const { status, json } = await post({ ...clone(example), engineVersion: '0.2.0' });
   assert.equal(status, 422);
   assert.equal(json.error.code, 'unsupported_engine_version');
-  assert.match(json.error.message, /1\.0\.0/);
+  assert.match(json.error.message, /2\.0\.0/);
 });
 
 test('sin engineVersion usa la única versión disponible y la informa', async () => {
@@ -233,7 +246,7 @@ test('errores de protocolo: JSON inválido, tipo de contenido, método y ruta', 
   assert.equal((await post('{"scenario":')).json.error.code, 'invalid_json');
   assert.equal((await post(example, { type: 'text/plain' })).status, 415);
   assert.equal((await post(null, { method: 'GET' })).status, 405);
-  assert.equal((await post(example, { path: '/v1/otra' })).status, 404);
+  assert.equal((await post(example, { path: '/v2/otra' })).status, 404);
 });
 
 test('el registro no contiene el cuerpo de la solicitud', async () => {
@@ -242,6 +255,6 @@ test('el registro no contiene el cuerpo de la solicitud', async () => {
   logged.length = 0;
   await post(body);
   assert.equal(logged.length, 1);
-  assert.match(logged[0], /^POST \/v1\/simulations 200 /);
+  assert.match(logged[0], /^POST \/v2\/simulations 200 /);
   assert.ok(!logged.some((line) => line.includes('marca-unica-del-registro') || line.includes('wine-norte')));
 });

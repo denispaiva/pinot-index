@@ -10,7 +10,7 @@ Este repositorio contiene:
 | Carpeta | Contenido |
 |---|---|
 | `src/` | El motor: una función pura, `computeJourneyScores`, sin red, reloj ni azar |
-| `api/` | Una API HTTP de simulación, `POST /v1/simulations`, que usa el motor sin cambiarlo |
+| `api/` | Una API HTTP de simulación, `POST /v2/simulations`, que usa el motor sin cambiarlo |
 | `docs/` | [Reglas](docs/rules.md) en lenguaje llano, [contrato HTTP](docs/api.md) y [versiones](docs/versioning.md) |
 | `examples/` | Una jornada de ejemplo y 13 casos de referencia con resultados esperados |
 | `test/` | Pruebas de reglas, de los casos de referencia y de la API por HTTP |
@@ -42,7 +42,7 @@ npm start
 En otra terminal, desde la raíz del repositorio:
 
 ```bash
-curl -sS -X POST http://127.0.0.1:8787/v1/simulations -H 'content-type: application/json' --data-binary @examples/simulation-request.json
+curl -sS -X POST http://127.0.0.1:8787/v2/simulations -H 'content-type: application/json' --data-binary @examples/simulation-request.json
 ```
 
 La respuesta completa es [`examples/simulation-response.json`](examples/simulation-response.json).
@@ -64,8 +64,8 @@ console.log(ENGINE_VERSION, same ? "mismo resultado" : "DISTINTO");
 
 ## Versiones
 
-El motor es la versión `1.0.0` (`ENGINE_VERSION`). El contrato HTTP es `1.0.0`, en la ruta
-`/v1`. Avanzan por separado; cada respuesta dice qué versión del motor la calculó. Ver
+El motor es la versión `2.0.0` (`ENGINE_VERSION`). El contrato HTTP es `2.0.0`, en la ruta
+`/v2`. Avanzan por separado; cada respuesta dice qué versión del motor la calculó. Ver
 [docs/versioning.md](docs/versioning.md). `PROVENANCE.json` lista esas dos versiones y el
 SHA-256 de cada archivo de esta edición.
 

@@ -1,34 +1,37 @@
 {
-  "contractVersion": "1.0.0",
+  "contractVersion": "2.0.0",
   "engine": {
     "name": "pinot-index",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
   "scenarioId": "jornada-demo",
   "classification": [
     {
       "position": 1,
       "participantId": "beto",
-      "finalScore": 550,
+      "finalScore": 314.18,
       "correctCount": 3,
-      "totalBase": 350,
-      "totalBonus": 200
+      "totalBase": 300,
+      "totalBonus": 13.34,
+      "totalDifficultyBonus": 0.84
     },
     {
       "position": 2,
       "participantId": "ana",
-      "finalScore": 450,
+      "finalScore": 214.18,
       "correctCount": 2,
-      "totalBase": 250,
-      "totalBonus": 200
+      "totalBase": 200,
+      "totalBonus": 13.34,
+      "totalDifficultyBonus": 0.84
     },
     {
       "position": 3,
       "participantId": "caro",
-      "finalScore": 300,
+      "finalScore": 206.66,
       "correctCount": 2,
       "totalBase": 200,
-      "totalBonus": 100
+      "totalBonus": 6.66,
+      "totalDifficultyBonus": 0
     },
     {
       "position": 4,
@@ -36,7 +39,8 @@
       "finalScore": 0,
       "correctCount": 0,
       "totalBase": 0,
-      "totalBonus": 0
+      "totalBonus": 0,
+      "totalDifficultyBonus": 0
     }
   ],
   "result": {
@@ -53,7 +57,8 @@
         "invalidatedReason": null,
         "rectified": false,
         "hitPoints": 100,
-        "speedBonus": 100,
+        "speedBonus": 6.67,
+        "difficultyBonus": 0,
         "meritPosition": 1,
         "difficultyMultiplier": 1,
         "officialVersionId": "ana-r1-v1",
@@ -72,7 +77,8 @@
         "invalidatedReason": null,
         "rectified": false,
         "hitPoints": 100,
-        "speedBonus": 100,
+        "speedBonus": 6.67,
+        "difficultyBonus": 0,
         "meritPosition": 1,
         "difficultyMultiplier": 1,
         "officialVersionId": "beto-r1-v1",
@@ -92,6 +98,7 @@
         "rectified": true,
         "hitPoints": 100,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": 3,
         "difficultyMultiplier": 1,
         "officialVersionId": "caro-r1-v2",
@@ -111,6 +118,7 @@
         "rectified": false,
         "hitPoints": 0,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": null,
         "difficultyMultiplier": 1,
         "officialVersionId": "dani-r1-v1",
@@ -128,8 +136,9 @@
         "invalidated": false,
         "invalidatedReason": null,
         "rectified": false,
-        "hitPoints": 150,
-        "speedBonus": 100,
+        "hitPoints": 100,
+        "speedBonus": 6.67,
+        "difficultyBonus": 0.84,
         "meritPosition": 1,
         "difficultyMultiplier": 1.5,
         "officialVersionId": "ana-r2-v1",
@@ -147,8 +156,9 @@
         "invalidated": false,
         "invalidatedReason": null,
         "rectified": false,
-        "hitPoints": 150,
-        "speedBonus": 50,
+        "hitPoints": 100,
+        "speedBonus": 3.34,
+        "difficultyBonus": 0.84,
         "meritPosition": 2,
         "difficultyMultiplier": 1.5,
         "officialVersionId": "beto-r2-v1",
@@ -168,6 +178,7 @@
         "rectified": false,
         "hitPoints": 0,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": null,
         "difficultyMultiplier": 1.5,
         "officialVersionId": "caro-r2-v1",
@@ -187,6 +198,7 @@
         "rectified": false,
         "hitPoints": 0,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": null,
         "difficultyMultiplier": 1.5,
         "officialVersionId": "dani-r2-v1",
@@ -206,6 +218,7 @@
         "rectified": false,
         "hitPoints": 0,
         "speedBonus": 0,
+        "difficultyBonus": 0,
         "meritPosition": null,
         "difficultyMultiplier": 1,
         "officialVersionId": "ana-r3-v1",
@@ -224,7 +237,8 @@
         "invalidatedReason": null,
         "rectified": false,
         "hitPoints": 100,
-        "speedBonus": 50,
+        "speedBonus": 3.33,
+        "difficultyBonus": 0,
         "meritPosition": 2,
         "difficultyMultiplier": 1,
         "officialVersionId": "beto-r3-v1",
@@ -243,7 +257,8 @@
         "invalidatedReason": null,
         "rectified": false,
         "hitPoints": 100,
-        "speedBonus": 100,
+        "speedBonus": 6.66,
+        "difficultyBonus": 0,
         "meritPosition": 1,
         "difficultyMultiplier": 1,
         "officialVersionId": "caro-r3-v1",
@@ -255,9 +270,10 @@
       {
         "participantId": "ana",
         "correctCount": 2,
-        "totalBase": 250,
-        "totalBonus": 200,
-        "finalScore": 450,
+        "totalBase": 200,
+        "totalBonus": 13.34,
+        "totalDifficultyBonus": 0.84,
+        "finalScore": 214.18,
         "rounds": [
           {
             "roundId": "r-1",
@@ -266,7 +282,8 @@
             "invalidated": false,
             "rectified": false,
             "base": 100,
-            "bonus": 100,
+            "bonus": 6.67,
+            "difficultyBonus": 0,
             "meritPosition": 1
           },
           {
@@ -275,8 +292,9 @@
             "correct": true,
             "invalidated": false,
             "rectified": false,
-            "base": 150,
-            "bonus": 100,
+            "base": 100,
+            "bonus": 6.67,
+            "difficultyBonus": 0.84,
             "meritPosition": 1
           },
           {
@@ -287,6 +305,7 @@
             "rectified": false,
             "base": 0,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 0
           }
         ]
@@ -294,9 +313,10 @@
       {
         "participantId": "beto",
         "correctCount": 3,
-        "totalBase": 350,
-        "totalBonus": 200,
-        "finalScore": 550,
+        "totalBase": 300,
+        "totalBonus": 13.34,
+        "totalDifficultyBonus": 0.84,
+        "finalScore": 314.18,
         "rounds": [
           {
             "roundId": "r-1",
@@ -305,7 +325,8 @@
             "invalidated": false,
             "rectified": false,
             "base": 100,
-            "bonus": 100,
+            "bonus": 6.67,
+            "difficultyBonus": 0,
             "meritPosition": 1
           },
           {
@@ -314,8 +335,9 @@
             "correct": true,
             "invalidated": false,
             "rectified": false,
-            "base": 150,
-            "bonus": 50,
+            "base": 100,
+            "bonus": 3.34,
+            "difficultyBonus": 0.84,
             "meritPosition": 2
           },
           {
@@ -325,7 +347,8 @@
             "invalidated": false,
             "rectified": false,
             "base": 100,
-            "bonus": 50,
+            "bonus": 3.33,
+            "difficultyBonus": 0,
             "meritPosition": 2
           }
         ]
@@ -334,8 +357,9 @@
         "participantId": "caro",
         "correctCount": 2,
         "totalBase": 200,
-        "totalBonus": 100,
-        "finalScore": 300,
+        "totalBonus": 6.66,
+        "totalDifficultyBonus": 0,
+        "finalScore": 206.66,
         "rounds": [
           {
             "roundId": "r-1",
@@ -345,6 +369,7 @@
             "rectified": true,
             "base": 100,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 3
           },
           {
@@ -355,6 +380,7 @@
             "rectified": false,
             "base": 0,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 0
           },
           {
@@ -364,7 +390,8 @@
             "invalidated": false,
             "rectified": false,
             "base": 100,
-            "bonus": 100,
+            "bonus": 6.66,
+            "difficultyBonus": 0,
             "meritPosition": 1
           }
         ]
@@ -374,6 +401,7 @@
         "correctCount": 0,
         "totalBase": 0,
         "totalBonus": 0,
+        "totalDifficultyBonus": 0,
         "finalScore": 0,
         "rounds": [
           {
@@ -384,6 +412,7 @@
             "rectified": false,
             "base": 0,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 0
           },
           {
@@ -394,6 +423,7 @@
             "rectified": false,
             "base": 0,
             "bonus": 0,
+            "difficultyBonus": 0,
             "meritPosition": 0
           }
         ]
@@ -434,7 +464,7 @@
         "priorHitRate": 0.25,
         "bayesianHitRate": 0.3182,
         "difficulty": 0.6818,
-        "difficultyMultiplier": 1.68
+        "difficultyMultiplier": 1.05
       },
       {
         "wineId": "wine-sur",
@@ -444,7 +474,7 @@
         "priorHitRate": 0.25,
         "bayesianHitRate": 0.2547,
         "difficulty": 0.7453,
-        "difficultyMultiplier": 1.75
+        "difficultyMultiplier": 1.55
       },
       {
         "wineId": "wine-este",
@@ -454,25 +484,25 @@
         "priorHitRate": 0.25,
         "bayesianHitRate": 0.2879,
         "difficulty": 0.7121,
-        "difficultyMultiplier": 1.71
+        "difficultyMultiplier": 1.05
       }
     ],
     "accumulatorDeltas": [
       {
         "participantId": "ana",
-        "totalScore": 450,
+        "totalScore": 214.18,
         "correctCount": 2,
         "events": 1
       },
       {
         "participantId": "beto",
-        "totalScore": 550,
+        "totalScore": 314.18,
         "correctCount": 3,
         "events": 1
       },
       {
         "participantId": "caro",
-        "totalScore": 300,
+        "totalScore": 206.66,
         "correctCount": 2,
         "events": 1
       },

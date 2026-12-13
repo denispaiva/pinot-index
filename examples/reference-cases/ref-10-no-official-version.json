@@ -1,10 +1,11 @@
 {
   "id": "ref-10-no-official-version",
   "rules": [
-    "R1"
+    "R1",
+    "SCORING-2.0"
   ],
   "description": "Ninguna versión coincide con la selección final: no hay voto oficial ni fecha oficial.",
-  "expectedSource": "Resultado capturado del motor anterior a la extracción. No se obtuvo ejecutando este paquete.",
+  "expectedSource": "Resultado capturado del motor anterior a la extracción, con SCORING-2.0 aplicada a la captura. No se obtuvo ejecutando este paquete.",
   "request": {
     "scenario": {
       "id": "ref-10-no-official-version",
@@ -94,7 +95,8 @@
         "invalidatedReason": null,
         "rectified": false,
         "hitPoints": 100,
-        "speedBonus": 100,
+        "speedBonus": 20,
+        "difficultyBonus": 0,
         "meritPosition": 1,
         "difficultyMultiplier": 1,
         "selectedEventLabelId": "label-a",
@@ -110,8 +112,9 @@
       "p-ana": {
         "correctCount": 1,
         "totalBase": 100,
-        "totalBonus": 100,
-        "finalScore": 200,
+        "totalBonus": 20,
+        "totalDifficultyBonus": 0,
+        "finalScore": 120,
         "rounds": [
           {
             "roundId": "round-1",
@@ -120,7 +123,8 @@
             "invalidated": false,
             "rectified": false,
             "base": 100,
-            "bonus": 100,
+            "bonus": 20,
+            "difficultyBonus": 0,
             "meritPosition": 1
           }
         ]
@@ -143,7 +147,7 @@
         "priorHitRate": 0.5,
         "bayesianHitRate": 0.5161,
         "difficulty": 0.4839,
-        "difficultyMultiplier": 1.48
+        "difficultyMultiplier": 1.05
       }
     }
   }

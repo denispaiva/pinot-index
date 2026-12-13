@@ -4,9 +4,9 @@ Hay dos versiones y avanzan por separado.
 
 | Identidad | Valor | Dónde se lee |
 |---|---|---|
-| Motor (`ENGINE_VERSION`) | `1.0.0` | `package.json`; `require('pinot-index').ENGINE_VERSION`; campo `engine.version` de cada respuesta |
-| Reglas de puntaje | `1.0.0` | [rules.md](rules.md); las implementa el motor `1.0.0` |
-| Contrato HTTP | `1.0.0` | campo `contractVersion` de cada respuesta; el major va en la ruta, `/v1` |
+| Motor (`ENGINE_VERSION`) | `2.0.0` | `package.json`; `require('pinot-index').ENGINE_VERSION`; campo `engine.version` de cada respuesta |
+| Reglas de puntaje | `2.0.0` | [rules.md](rules.md); las implementa el motor `2.0.0` |
+| Contrato HTTP | `2.0.0` | campo `contractVersion` de cada respuesta; el major va en la ruta, `/v2` |
 
 ## Motor
 
