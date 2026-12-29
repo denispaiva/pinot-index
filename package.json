@@ -13,7 +13,7 @@
   "engines": {
     "node": "24"
   },
-  "packageManager": "npm@11.19.0",
+  "packageManager": "npm@12.2.3",
   "scripts": {
     "build": "node scripts/gen-engine-version.mjs && tsc -p tsconfig.json",
     "prepack": "npm run build",
@@ -22,6 +22,6 @@
     "start": "node api/server.mjs"
   },
   "devDependencies": {
-    "typescript": "~5.9.3"
+    "typescript": "~6.0.3"
   }
 }

@@ -104,11 +104,11 @@
     },
     {
       "path": "package-lock.json",
-      "sha256": "97aa4dc6e6ea3dd070b4d1f44a498f78478fc7efa391ade2afe7cef7790d5fa4"
+      "sha256": "cd0996d1bcddd8b1646946764f5bddb777bf7eb97c1856a7068e1845986e0787"
     },
     {
       "path": "package.json",
-      "sha256": "131fbf2e0b24f1a95969b96563d8ee863c711c1cfc07e18209c72196b83b3992"
+      "sha256": "d3194006d5f581336e625818ee478210d6ce3d33a91dc6c19c41490589620e5b"
     },
     {
       "path": "scripts/gen-engine-version.mjs",
@@ -160,7 +160,7 @@
     },
     {
       "path": "tsconfig.json",
-      "sha256": "702612b3f996e80f94e795db4563269ab01250eab4c0dbd25d316040aef9f87c"
+      "sha256": "c903e9dbf4e49002370da2dfc4d6346f60995513d9fa5f38b4ed2a2b2f838d20"
     }
   ]
 }
